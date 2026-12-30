@@ -245,6 +245,7 @@ LIBEXPAT_SRC = https://github.com/libexpat/libexpat.git
 PROTOBUF_DIR = $(SRC_DIR)\protobuf
 #note: protobuf_c doesn't support the most recent protobuf versions we use 3.x
 PROTOBUF_BRANCH = v3.29.5
+PROTOBUF_VC15_BRANCH = v3.21.12
 PROTOBUF_SRC = https://github.com/protocolbuffers/protobuf.git
 
 PROTOBUF_C_DIR = $(SRC_DIR)\protobuf_c

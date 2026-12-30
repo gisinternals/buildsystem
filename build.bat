@@ -134,6 +134,11 @@ exit /b !RC!
 set "TOOLSET=%~1"
 set "VCVARS="
 set "ARCH_FLAG="
+if /I "%TOOLSET%"=="vc15" set "VCVARS=%VCVARS_VC15%"
+if /I "%TOOLSET%"=="vc15" if not defined VCVARS set "VCVARS=C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars32.bat"
+if /I "%TOOLSET%"=="vc15x64" set "VCVARS=%VCVARS_VC15X64%"
+if /I "%TOOLSET%"=="vc15x64" if not defined VCVARS set "VCVARS=C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars64.bat"
+if /I "%TOOLSET%"=="vc15x64" set "ARCH_FLAG=WIN64=YES"
 if /I "%TOOLSET%"=="vc16" set "VCVARS=%VCVARS_VC16%"
 if /I "%TOOLSET%"=="vc16" if not defined VCVARS set "VCVARS=C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat"
 if /I "%TOOLSET%"=="vc16x64" set "VCVARS=%VCVARS_VC16X64%"
@@ -166,7 +171,10 @@ set "LOG_SELECTOR=%~1"
 set "LOG_MODE=%~2"
 if "%LOG_MODE%"=="" set "LOG_MODE=full"
 for /f %%I in ('powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set "STAMP=%%I"
-set "LOG_ID=%LOG_SELECTOR%-%LOG_MODE%"
+rem Absolute NMake file targets contain drive and directory separators.
+set "LOG_ID=%LOG_SELECTOR%-%LOG_MODE::=_%"
+set "LOG_ID=!LOG_ID:\=_!"
+set "LOG_ID=!LOG_ID:/=_!"
 set "GIS_BUILD_LOG=%LOG_DIR%\build-%LOG_ID%-%STAMP%.log"
 set "GIS_BUILD_SUMMARY=%LOG_DIR%\build-%LOG_ID%-%STAMP%-summary.txt"
 set "GIS_VCVARS_LOG=%LOG_DIR%\build-%LOG_ID%-%STAMP%-vcvars.txt"
@@ -199,7 +207,7 @@ exit /b 0
 echo Usage:
 echo   build.bat [all^|x86^|x64^|vs2019^|vs2022^|vc16^|vc16x64^|vc17^|vc17x64] [dev^|stable^|rel^|osgeo4w^|mapmanager]
 echo   build.bat vc16x64 nuget
-echo   build.bat nmake ^<vc16^|vc16x64^|vc17^|vc17x64^> ^<target^> [NAME=VALUE ...]
+echo   build.bat nmake ^<vc15^|vc15x64^|vc16^|vc16x64^|vc17^|vc17x64^> ^<target^> [NAME=VALUE ...]
 echo.
 echo With no arguments, all four scheduled compiler scripts run in makevc.bat order.
 echo The wrapper adds local logs under doc\build-logs; existing dashboard logs remain active.

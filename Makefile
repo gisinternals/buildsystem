@@ -202,84 +202,14 @@ CMAKE_BUILDDIR = vc15x64
 CMAKE_GENERATOR = "Visual Studio 15 2017"
 CMAKE_BUILDDIR = vc15
 !ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27034.0"
+!ELSEIF "$(_NMAKE_VER)" == "14.16.27034.0" || "$(_NMAKE_VER)" == "14.16.27041.0" || "$(_NMAKE_VER)" == "14.16.27043.0" || "$(_NMAKE_VER)" == "14.16.27045.0" || "$(_NMAKE_VER)" == "14.16.27048.0" || "$(_NMAKE_VER)" == "14.16.27049.0" || "$(_NMAKE_VER)" == "14.16.27050.0" || "$(_NMAKE_VER)" == "14.16.27051.0" || "$(_NMAKE_VER)" == "14.16.27054.0"
 MSVC_VER = 1916
 MESON_BACKEND = vs2017
 !IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
+CMAKE_GENERATOR = "Visual Studio 15 2017" -A x64
 CMAKE_BUILDDIR = vc15x64
 !ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
-CMAKE_BUILDDIR = vc15
-!ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27041.0"
-MSVC_VER = 1916
-MESON_BACKEND = vs2017
-!IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
-CMAKE_BUILDDIR = vc15x64
-!ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
-CMAKE_BUILDDIR = vc15
-!ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27043.0"
-MSVC_VER = 1916
-MESON_BACKEND = vs2017
-!IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
-CMAKE_BUILDDIR = vc15x64
-!ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
-CMAKE_BUILDDIR = vc15
-!ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27045.0"
-MSVC_VER = 1916
-MESON_BACKEND = vs2017
-!IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
-CMAKE_BUILDDIR = vc15x64
-!ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
-CMAKE_BUILDDIR = vc15
-!ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27048.0"
-MSVC_VER = 1916
-MESON_BACKEND = vs2017
-!IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
-CMAKE_BUILDDIR = vc15x64
-!ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
-CMAKE_BUILDDIR = vc15
-!ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27049.0"
-MSVC_VER = 1916
-MESON_BACKEND = vs2017
-!IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
-CMAKE_BUILDDIR = vc15x64
-!ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
-CMAKE_BUILDDIR = vc15
-!ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27050.0"
-MSVC_VER = 1916
-MESON_BACKEND = vs2017
-!IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
-CMAKE_BUILDDIR = vc15x64
-!ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
-CMAKE_BUILDDIR = vc15
-!ENDIF
-!ELSEIF "$(_NMAKE_VER)" == "14.16.27051.0"
-MSVC_VER = 1916
-MESON_BACKEND = vs2017
-!IFDEF WIN64
-CMAKE_GENERATOR = "Visual Studio 15 2017 Win64"
-CMAKE_BUILDDIR = vc15x64
-!ELSE
-CMAKE_GENERATOR = "Visual Studio 15 2017"
+CMAKE_GENERATOR = "Visual Studio 15 2017" -A Win32
 CMAKE_BUILDDIR = vc15
 !ENDIF
 !ELSEIF "$(_NMAKE_VER)" == "14.22.27905.0"
@@ -533,6 +463,16 @@ CMAKE_GENERATOR = "Visual Studio 17 2022" -A Win32
 CMAKE_BUILDDIR = vc17
 !ENDIF
 !ELSEIF "$(_NMAKE_VER)" == "14.44.35229.0"
+MSVC_VER = 1944
+MESON_BACKEND = vs2022
+!IFDEF WIN64
+CMAKE_GENERATOR = "Visual Studio 17 2022" -A x64
+CMAKE_BUILDDIR = vc17x64
+!ELSE
+CMAKE_GENERATOR = "Visual Studio 17 2022" -A Win32
+CMAKE_BUILDDIR = vc17
+!ENDIF
+!ELSEIF "$(_NMAKE_VER)" == "14.44.35230.0"
 MSVC_VER = 1944
 MESON_BACKEND = vs2022
 !IFDEF WIN64
@@ -2325,6 +2265,10 @@ $(GEOS_LIB): $(MSVCRT_DLL)
     cd $(BASE_DIR)\$(GEOS_DIR)
     git reset --hard HEAD
     git checkout $(GEOS_BRANCH)
+!IF "$(MESON_BACKEND)" == "vs2017"
+    rem MSVC 19.16 checks inherited constructor access on SurfaceImpl itself.
+    powershell -NoProfile -Command "$$p='include\geos\geom\SurfaceImpl.h'; $$s=[IO.File]::ReadAllText($$p); $$anchor='class SurfaceImpl : public Surface {'; if (!$$s.Contains($$anchor)) { throw 'Unexpected GEOS SurfaceImpl declaration' }; [IO.File]::WriteAllText($$p, $$s.Replace($$anchor, $$anchor + [Environment]::NewLine + '    friend class GeometryFactory; friend class CurvePolygon; friend class Polygon;'))"
+!ENDIF
 !IFNDEF NO_CLEAN
     if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
@@ -2395,13 +2339,20 @@ $(XERCES_LIB):
     @echo $(XERCES_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
 !ENDIF
 
+!IF "$(MESON_BACKEND)" == "vs2017"
+# The Abseil bundled with protobuf 29 requires MSVC 19.20 or newer.
+PROTOBUF_DIR = $(PROTOBUF_DIR)-vc15
+PROTOBUF_BRANCH = $(PROTOBUF_VC15_BRANCH)
+!ENDIF
 $(PROTOBUF_LIB): $(ZLIB_LIB)
 !IFDEF PROTOBUF_ENABLED
     if not exist $(PROTOBUF_DIR) git clone -b $(PROTOBUF_BRANCH) $(PROTOBUF_SRC) $(PROTOBUF_DIR)
     cd $(PROTOBUF_DIR)
-    git reset --hard HEAD
-    git checkout $(PROTOBUF_BRANCH)
+    git diff --quiet HEAD -- || exit /b 1
+    git diff --quiet HEAD $(PROTOBUF_BRANCH) -- || git checkout $(PROTOBUF_BRANCH)
+!IF "$(MESON_BACKEND)" != "vs2017"
 	if not exist $(PROTOBUF_DIR)\third_party\abseil-cpp\CMakeLists.txt git submodule update --init
+!ENDIF
     rem powershell -Command "(gc CMakeLists.txt) -replace [regex]::escape('string(REGEX REPLACE \"/MD\"'), '#string(REGEX REPLACE \"/MD\"' | Out-File -encoding ASCII CMakeLists.txt"
     rem powershell -Command "(gc examples\CMakeLists.txt) -replace [regex]::escape('string(REGEX REPLACE \"/MD\"'), '#string(REGEX REPLACE \"/MD\"' | Out-File -encoding ASCII examples\CMakeLists.txt"
 !IFNDEF NO_CLEAN
@@ -2418,8 +2369,10 @@ $(PROTOBUF_LIB): $(ZLIB_LIB)
     xcopy /Y /S lib\* $(OUTPUT_DIR)\lib
     xcopy /Y bin\*.exe $(OUTPUT_DIR)\bin
     xcopy /Y /S include\* $(OUTPUT_DIR)\include
+!IF "$(MESON_BACKEND)" != "vs2017"
 	cd $(OUTPUT_DIR)\lib\cmake\absl
 	powershell -Command "(gc abslTargets.cmake) -replace [regex]::escape(';GTest::gmock'), '' | Out-File -encoding ASCII abslTargets.cmake"
+!ENDIF
 	cd $(BASE_DIR)
 !ELSE
     @echo $(PROTOBUF_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
@@ -2578,6 +2531,10 @@ $(PROJ9_LIB): $(MSVCRT_DLL) $(LIBTIFF_LIB) $(CURL_LIB) $(SQLITE_LIB)
     cd $(PROJ9_DIR)
     git reset --hard HEAD
     git checkout $(PROJ9_BRANCH)
+!IF "$(MESON_BACKEND)" == "vs2017"
+    rem Avoid the Windows SDK NAN macro in the PROJ unit test with MSVC 19.16.
+    powershell -NoProfile -Command "$$p='test\unit\gie_self_tests.cpp'; $$s=[IO.File]::ReadAllText($$p); $$call='proj_coord(NAN, NAN, NAN, NAN)'; if ($$s.Contains($$call)) { $$s=$$s.Replace('#include <cmath>', '#include <cmath>' + [Environment]::NewLine + '#include <limits>'); $$s=$$s.Replace($$call, $$call.Replace('NAN','std::numeric_limits<double>::quiet_NaN()')); [IO.File]::WriteAllText($$p, $$s) }"
+!ENDIF
 !IFNDEF NO_CLEAN
     if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
     if exist data\proj.db del data\proj.db
@@ -3233,6 +3190,9 @@ $(GDAL_LIB): $(CMAKE_TOOL_PREREQ) $(GDAL_DEPS) $(SWIG_INSTALL)
     cd $(GDAL_DIR)
     -cd gdal
     powershell -NoProfile -ExecutionPolicy Bypass -File "$(BASE_DIR)\support\patch-gdal-csharp-targeting-pack.ps1" -SourceDir "$(BASE_DIR)\$(GDAL_DIR)"
+!IF "$(MESON_BACKEND)" == "vs2017"
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$(BASE_DIR)\support\patch-gdal-vc15.ps1" -SourceDir "$(BASE_DIR)\$(GDAL_DIR)"
+!ENDIF
 !IFNDEF NO_CLEAN
     if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
@@ -3960,15 +3920,15 @@ $(APR_LIB): $(MSVCRT_DLL) $(CURL_EXE)
     if not exist $(APR_VER) $(CURL_EXE) -L $(CURL_DOWNLOAD_SSL_OPT) -o "$(APR_VER).zip" "$(APR_SRC)" & 7z x -y $(APR_VER).zip
     cd $(APR_VER)
 !IFNDEF NO_CLEAN
-    if exist cmake rd /Q /S cmake
+    if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
 !IFNDEF NO_BUILD
-    if not exist cmake mkdir cmake
-	cd cmake
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(APR_DIR)\$(APR_VER)\cmake\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DINSTALL_PDB=OFF"
+    if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
+	cd $(CMAKE_BUILDDIR)
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(APR_DIR)\$(APR_VER)\$(CMAKE_BUILDDIR)\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DINSTALL_PDB=OFF"
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
-    cd $(BASE_DIR)\$(APR_DIR)\$(APR_VER)\cmake\install
+    cd $(BASE_DIR)\$(APR_DIR)\$(APR_VER)\$(CMAKE_BUILDDIR)\install
     xcopy /Y include\*.h $(OUTPUT_DIR)\include
     if not exist $(OUTPUT_DIR)\include\arch mkdir $(OUTPUT_DIR)\include\arch
     xcopy /Y $(BASE_DIR)\$(APR_DIR)\$(APR_VER)\include\arch\*.h $(OUTPUT_DIR)\include\arch
@@ -3990,17 +3950,17 @@ $(APRUTIL_LIB): $(MSVCRT_DLL) $(CURL_EXE) $(APR_LIB)
     if not exist $(APRUTIL_VER) $(CURL_EXE) -L $(CURL_DOWNLOAD_SSL_OPT) -o "$(APRUTIL_VER).zip" "$(APRUTIL_SRC)" & 7z x -y $(APRUTIL_VER).zip
     cd $(APRUTIL_VER)
 !IFNDEF NO_CLEAN
-    if exist cmake rd /Q /S cmake
+    if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
 !IFNDEF NO_BUILD
-    if not exist cmake mkdir cmake
-	cd cmake
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\cmake\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DINSTALL_PDB=OFF" -DAPR_INCLUDE_DIR=$(OUTPUT_DIR:\=/)/include -DAPR_LIBRARIES=$(OUTPUT_DIR:\=/)/lib/libapr-1.lib
+    if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
+	cd $(CMAKE_BUILDDIR)
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\$(CMAKE_BUILDDIR)\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DINSTALL_PDB=OFF" -DAPR_INCLUDE_DIR=$(OUTPUT_DIR:\=/)/include -DAPR_LIBRARIES=$(OUTPUT_DIR:\=/)/lib/libapr-1.lib
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
-    xcopy /Y $(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\cmake\install\bin\*.dll $(OUTPUT_DIR)\bin
-    xcopy /Y $(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\cmake\install\lib\*.lib $(OUTPUT_DIR)\lib
-    xcopy /Y $(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\cmake\install\include\*.h $(OUTPUT_DIR)\include
+    xcopy /Y $(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\$(CMAKE_BUILDDIR)\install\bin\*.dll $(OUTPUT_DIR)\bin
+    xcopy /Y $(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\$(CMAKE_BUILDDIR)\install\lib\*.lib $(OUTPUT_DIR)\lib
+    xcopy /Y $(BASE_DIR)\$(APRUTIL_DIR)\$(APRUTIL_VER)\$(CMAKE_BUILDDIR)\install\include\*.h $(OUTPUT_DIR)\include
     cd $(BASE_DIR)
 !ELSE
     @echo $(APRUTIL_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
@@ -4018,17 +3978,17 @@ $(PCRE_LIB): $(MSVCRT_DLL) $(CURL_EXE)
 	powershell -Command "(gc CMakeLists.txt) -replace 'GET_TARGET_PROPERTY\(PCREGREP_EXE pcregrep DEBUG_LOCATION\)', 'set(PCREGREP_EXE ""$$<TARGET_FILE:pcregrep>\"")' | Out-File -encoding ASCII CMakeLists.txt
 	powershell -Command "(gc CMakeLists.txt) -replace 'GET_TARGET_PROPERTY\(PCRETEST_EXE pcretest DEBUG_LOCATION\)', 'set(PCRETEST_EXE ""$$<TARGET_FILE:pcretest>\"")' | Out-File -encoding ASCII CMakeLists.txt
 !IFNDEF NO_CLEAN
-    if exist cmake rd /Q /S cmake
+    if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
 !IFNDEF NO_BUILD
-    if not exist cmake mkdir cmake
-	cd cmake
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\cmake\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DBUILD_SHARED_LIBS=ON"
+    if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
+	cd $(CMAKE_BUILDDIR)
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\$(CMAKE_BUILDDIR)\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DBUILD_SHARED_LIBS=ON"
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
-    xcopy /Y $(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\cmake\install\bin\*.dll $(OUTPUT_DIR)\bin
-    xcopy /Y $(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\cmake\install\lib\*.lib $(OUTPUT_DIR)\lib
-    xcopy /Y $(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\cmake\install\include\*.h $(OUTPUT_DIR)\include
+    xcopy /Y $(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\$(CMAKE_BUILDDIR)\install\bin\*.dll $(OUTPUT_DIR)\bin
+    xcopy /Y $(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\$(CMAKE_BUILDDIR)\install\lib\*.lib $(OUTPUT_DIR)\lib
+    xcopy /Y $(BASE_DIR)\$(PCRE_DIR)\$(PCRE_VER)\$(CMAKE_BUILDDIR)\install\include\*.h $(OUTPUT_DIR)\include
     cd $(BASE_DIR)
 !ELSE
     @echo $(PCRE_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
@@ -4045,17 +4005,17 @@ $(HTTPD_LIB): $(MSVCRT_DLL) $(CURL_EXE) $(APR_LIB) $(APRUTIL_LIB) $(PCRE_LIB)
     cd $(HTTPD_VER)
     powershell -NoProfile -Command "(gc CMakeLists.txt) -replace '(ELSE)?IF\(\$$\{macro_mod_enable_val\} STREQUAL .([OiaIA]).\)', '$${1}IF(x$$$${macro_mod_enable_val} STREQUAL x$${2})' | Out-File -encoding ASCII CMakeLists.txt"
 !IFNDEF NO_CLEAN
-    if exist cmake rd /Q /S cmake
+    if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
 !IFNDEF NO_BUILD
-    if not exist cmake mkdir cmake
-	cd cmake
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\cmake\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DINSTALL_PDB=OFF" -DAPR_INCLUDE_DIR=$(OUTPUT_DIR:\=/)/include -DAPR_LIBRARIES=$(OUTPUT_DIR:\=/)/lib/libapr-1.lib;$(OUTPUT_DIR:\=/)/lib/libaprutil-1.lib -DPCRE_INCLUDE_DIR=$(OUTPUT_DIR:\=/)/include -DPCRE_LIBRARIES=$(OUTPUT_DIR:\=/)/lib/pcre.lib
+    if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
+	cd $(CMAKE_BUILDDIR)
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\$(CMAKE_BUILDDIR)\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DINSTALL_PDB=OFF" -DAPR_INCLUDE_DIR=$(OUTPUT_DIR:\=/)/include -DAPR_LIBRARIES=$(OUTPUT_DIR:\=/)/lib/libapr-1.lib;$(OUTPUT_DIR:\=/)/lib/libaprutil-1.lib -DPCRE_INCLUDE_DIR=$(OUTPUT_DIR:\=/)/include -DPCRE_LIBRARIES=$(OUTPUT_DIR:\=/)/lib/pcre.lib
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
-    xcopy /Y $(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\cmake\install\bin\libhttpd.dll $(OUTPUT_DIR)\bin
-    xcopy /Y $(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\cmake\install\lib\libhttpd.lib $(OUTPUT_DIR)\lib
-    xcopy /Y $(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\cmake\install\include\*.h $(OUTPUT_DIR)\include
+    xcopy /Y $(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\$(CMAKE_BUILDDIR)\install\bin\libhttpd.dll $(OUTPUT_DIR)\bin
+    xcopy /Y $(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\$(CMAKE_BUILDDIR)\install\lib\libhttpd.lib $(OUTPUT_DIR)\lib
+    xcopy /Y $(BASE_DIR)\$(HTTPD_DIR)\$(HTTPD_VER)\$(CMAKE_BUILDDIR)\install\include\*.h $(OUTPUT_DIR)\include
     cd $(BASE_DIR)
 !ELSE
     @echo $(HTTPD_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
@@ -4127,17 +4087,17 @@ $(FITS_LIB): $(MSVCRT_DLL)
     if not exist $(FITS_VER) 7z e -y $(FITS_VER).tar.gz && 7z x -y $(FITS_VER).tar
     cd $(FITS_VER)
 !IFNDEF NO_CLEAN
-    if exist cmake rd /Q /S cmake
+    if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
 !IFNDEF NO_BUILD
-    if not exist cmake mkdir cmake
-	cd cmake
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\cmake\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+    if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
+	cd $(CMAKE_BUILDDIR)
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
-    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\cmake\install\bin\cfitsio.dll $(OUTPUT_DIR)\bin
-    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\cmake\install\lib\cfitsio.lib $(OUTPUT_DIR)\lib
-    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\cmake\install\include\fitsio.h $(OUTPUT_DIR)\include
+    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install\bin\cfitsio.dll $(OUTPUT_DIR)\bin
+    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install\lib\cfitsio.lib $(OUTPUT_DIR)\lib
+    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install\include\fitsio.h $(OUTPUT_DIR)\include
     xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\cmake\install\include\longnam.h $(OUTPUT_DIR)\include
 	cd $(BASE_DIR)
 !ELSE
@@ -4154,15 +4114,15 @@ $(SZIP_LIB): $(ZLIB_LIB) $(JPEG_LIB) $(MSVCRT_DLL)
     if not exist $(SZIP_VER) 7z e -y $(SZIP_VER).tar.gz && 7z x -y $(SZIP_VER).tar
     cd $(SZIP_VER)
 !IFNDEF NO_CLEAN
-    if exist cmake rd /Q /S cmake
+    if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
 !IFNDEF NO_BUILD
-    if not exist cmake mkdir cmake
-	cd cmake
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(SZIP_DIR)\$(SZIP_VER)\cmake\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DBUILD_SHARED_LIBS=ON"
+    if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
+	cd $(CMAKE_BUILDDIR)
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(SZIP_DIR)\$(SZIP_VER)\$(CMAKE_BUILDDIR)\install" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DBUILD_SHARED_LIBS=ON"
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
-    cd $(BASE_DIR)\$(SZIP_DIR)\$(SZIP_VER)\cmake\install
+    cd $(BASE_DIR)\$(SZIP_DIR)\$(SZIP_VER)\$(CMAKE_BUILDDIR)\install
     xcopy /Y lib\*.lib $(OUTPUT_DIR)\lib
 	xcopy /Y bin\szip.dll $(OUTPUT_DIR)\bin
 	xcopy /Y /S include\*.h $(OUTPUT_DIR)\include
@@ -4255,8 +4215,10 @@ $(NETCDF_LIB): $(MSVCRT_DLL) $(HDF5_LIB) $(CURL_LIB) $(ZLIB_LIB)
 !IFDEF NETCDF_ENABLED
     if not exist $(NETCDF_DIR) git clone -b $(NETCDF_BRANCH) $(NETCDF_SRC) $(NETCDF_DIR)
     cd $(BASE_DIR)\$(NETCDF_DIR)
-    git reset --hard HEAD
-    git checkout $(NETCDF_BRANCH)
+    rem Reuse the pinned source tree without taking a Git index lock on every build.
+    git diff --quiet HEAD -- || (echo Local netCDF changes detected && exit /b 1)
+    git diff --quiet HEAD $(NETCDF_BRANCH) -- || git checkout $(NETCDF_BRANCH)
+    git diff --quiet $(NETCDF_BRANCH) -- || exit /b 1
 !IFNDEF NO_CLEAN
     if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
@@ -4426,7 +4388,8 @@ $(BOOST_HEADERS):
 !ENDIF
     cd $(BASE_DIR)\$(BOOST_DIR)\libs
     if not exist $(OUTPUT_DIR)\include\boost mkdir $(OUTPUT_DIR)\include\boost
-    -for /R %%a IN (.) DO xcopy /Y /S %%a\include\boost\*.hpp $(OUTPUT_DIR)\include\boost
+    for /R /D %%a in (include) do @if exist "%%a\boost\" (xcopy /Y /S /Q "%%a\boost\*.hpp" "$(OUTPUT_DIR)\include\boost" || exit /b 1)
+    if not exist "$(BOOST_HEADERS)" exit /b 1
     cd $(BASE_DIR)
 !ELSE
     @echo $(BOOST_HEADERS) is outdated, but the build was suppressed! Remove this file to force rebuild.
@@ -4589,6 +4552,7 @@ $(OGDI_LIB): $(OGDI_PIN_STAMP) $(ZLIB_LIB) $(LIBEXPAT_LIB) $(MSVCRT_DLL)
     @echo $(OGDI_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
 !ENDIF
     
+LIBICONV_WORK = $(CMAKE_BUILDDIR)\$(LIBICONV_VER)
 $(LIBICONV_LIB): $(LIBICONV_PIN_STAMP)
 !IFDEF LIBICONV_ENABLED
     if not exist $(CYGWIN_DIR)\bin\bash.exe echo ERROR: Cygwin bash.exe was not found under CYGWIN_DIR=$(CYGWIN_DIR).
@@ -4597,10 +4561,10 @@ $(LIBICONV_LIB): $(LIBICONV_PIN_STAMP)
     cd $(LIBICONV_DIR)
     if not exist $(LIBICONV_VER).tar.gz powershell -NoLogo -NoProfile -Command "$(POWERSHELL_DOWNLOAD_PREFIX) Invoke-WebRequest -UseBasicParsing -Uri '$(LIBICONV_SRC)' -OutFile '$(LIBICONV_VER).tar.gz'"
 !IFNDEF NO_CLEAN
-    if exist $(LIBICONV_VER) for /f "usebackq tokens=*" %i in (`$(CYGWIN_DIR)\bin\cygpath.exe -u "$(BASE_DIR)\$(LIBICONV_DIR)\$(LIBICONV_VER)"`) do $(CYGWIN_DIR)\bin\bash.exe --login -c "rm -rf '%i'" || exit 1
+    if exist $(LIBICONV_WORK) for /f "usebackq tokens=*" %i in (`$(CYGWIN_DIR)\bin\cygpath.exe -u "$(BASE_DIR)\$(LIBICONV_DIR)\$(LIBICONV_WORK)"`) do $(CYGWIN_DIR)\bin\bash.exe --login -c "rm -rf '%i'" || exit 1
 !ENDIF
-    if not exist $(LIBICONV_VER) 7z e -y $(LIBICONV_VER).tar.gz && 7z x -y $(LIBICONV_VER).tar
-    cd $(LIBICONV_VER)
+    if not exist $(LIBICONV_WORK) 7z e -y $(LIBICONV_VER).tar.gz && 7z x -y -o$(CMAKE_BUILDDIR) $(LIBICONV_VER).tar
+    cd $(LIBICONV_WORK)
     cd libcharset
     cd include
     powershell -Command "(gc libcharset.h.in) -replace 'extern void libcharset_set_relocation_prefix', 'extern LIBCHARSET_DLL_EXPORTED void libcharset_set_relocation_prefix' | Out-File -encoding ASCII libcharset.h.in"
@@ -4620,7 +4584,7 @@ $(LIBICONV_LIB): $(LIBICONV_PIN_STAMP)
     echo LIBPATH='$(LIBPATH)' >>build-aux\vcvars.sh
     for /f "usebackq tokens=*" %i in (`where cl.exe`) do echo COMPILERPATH=`cygpath -u "%~dpi."` >>build-aux\vcvars.sh
     echo PATH="$$COMPILERPATH":"$$PATH" >>build-aux\vcvars.sh
-    echo SRCDIR=`cygpath -u "$(BASE_DIR)\$(LIBICONV_DIR)\$(LIBICONV_VER)"` >>build-aux\vcvars.sh
+    echo SRCDIR=`cygpath -u "$(BASE_DIR)\$(LIBICONV_DIR)\$(LIBICONV_WORK)"` >>build-aux\vcvars.sh
     echo OUTPUTDIR=`cygpath -u "$(OUTPUT_DIR)"` >>build-aux\vcvars.sh
 !IFDEF WIN64
     echo CONFIGHOST=x86_64-w64-mingw32 >>build-aux\vcvars.sh
@@ -4661,7 +4625,7 @@ $(LIBICONV_LIB): $(LIBICONV_PIN_STAMP)
     echo Libs: -L$${libdir} -liconv >> $(OUTPUT_DIR)\lib\pkgconfig\iconv.pc
     echo Cflags: -I$${includedir} >> $(OUTPUT_DIR)\lib\pkgconfig\iconv.pc
 	
-    for /f "usebackq tokens=*" %i in (`$(CYGWIN_DIR)\bin\cygpath.exe -u "$(BASE_DIR)\$(LIBICONV_DIR)\$(LIBICONV_VER)\build-aux\vcvars.sh"`) do $(CYGWIN_DIR)\bin\bash.exe --login -c "%i" || exit 1
+    for /f "usebackq tokens=*" %i in (`$(CYGWIN_DIR)\bin\cygpath.exe -u "$(BASE_DIR)\$(LIBICONV_DIR)\$(LIBICONV_WORK)\build-aux\vcvars.sh"`) do $(CYGWIN_DIR)\bin\bash.exe --login -c "%i" || exit 1
     if not exist $(LIBICONV_LIB) exit 1
     if not exist $(OUTPUT_DIR)\bin\iconv-2.dll exit 1
     if not exist $(OUTPUT_DIR)\bin\iconv.dll exit 1
@@ -4731,6 +4695,10 @@ $(FONTCONFIG_LIB): $(LIBICONV_LIB) $(FREETYPE_LIB) $(LIBXML2_LIB) $(LIBEXPAT_LIB
     @echo $(FONTCONFIG_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
 !ENDIF
 
+CAIRO_C_STD =
+!IF "$(MESON_BACKEND)" == "vs2017"
+CAIRO_C_STD = -Dc_std=c99
+!ENDIF
 $(CAIRO_LIB): $(PIXMAN_LIB) $(LIBPNG_LIB) $(ZLIB_LIB) $(FREETYPE_LIB) $(LIBXML2_LIB) $(FONTCONFIG_LIB)  $(CURL_EXE) $(CURL_CA_BUNDLE) $(MSVCRT_DLL)
 !IFDEF CAIRO_ENABLED
     SET PATH=$(OUTPUT_DIR)\bin;$(BASE_DIR)\support\pkg-config\bin;$(PATH)
@@ -4749,7 +4717,7 @@ $(CAIRO_LIB): $(PIXMAN_LIB) $(LIBPNG_LIB) $(ZLIB_LIB) $(FREETYPE_LIB) $(LIBXML2_
     if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
 !IFNDEF NO_BUILD
-    $(PYTHON_BASE)\$(PYTHON_DIR)\Scripts\meson --reconfigure --pkg-config-path $(OUTPUT_DIR)\lib\pkgconfig --prefix $(BASE_DIR)\$(CAIRO_DIR)\$(CMAKE_BUILDDIR)\install --buildtype=release --backend=ninja -Dfreetype=enabled -Dfontconfig=enabled --wrap-mode=nofallback $(CMAKE_BUILDDIR)
+    $(PYTHON_BASE)\$(PYTHON_DIR)\Scripts\meson setup --reconfigure --pkg-config-path $(OUTPUT_DIR)\lib\pkgconfig --prefix $(BASE_DIR)\$(CAIRO_DIR)\$(CMAKE_BUILDDIR)\install --buildtype=release --backend=ninja $(CAIRO_C_STD) -Dfreetype=enabled -Dfontconfig=enabled --wrap-mode=nofallback $(CMAKE_BUILDDIR)
     ninja -v -C $(CMAKE_BUILDDIR)
     ninja -C $(CMAKE_BUILDDIR) install
 !ENDIF

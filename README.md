@@ -19,6 +19,8 @@ build.bat
 build.bat x64 dev
 build.bat vc17x64 stable
 build.bat vc16x64 nuget
+build.bat nmake vc15x64 dependencies ENABLE_DEPENDENCIES 1
+build.bat nmake vc15 dependencies ENABLE_DEPENDENCIES 1
 build.bat nmake vc17x64 build-tools
 ```
 
@@ -66,6 +68,12 @@ Supported arguments:
 Older scripts such as `makevc7.bat` through `makevc15x64.bat` are retained for
 previous compiler generations. The current aggregate runner uses only VS 2019
 and VS 2022.
+
+Use `build.bat nmake vc15x64` or `build.bat nmake vc15` for VS 2017.
+Override `VCVARS_VC15X64` and `VCVARS_VC15` if the Community edition is
+installed elsewhere. The v141 builds use protobuf 3.21.12 in a separate
+checkout because the Abseil bundled with protobuf 3.29.5 requires VS 2019
+or newer. Use `ms-csharp-test` to check MapScript object lifetimes.
 
 ## Version Control
 
