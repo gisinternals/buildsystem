@@ -25,7 +25,7 @@ do not commit them to `config.opt`.
 - Perl suitable for the OpenSSL build, Tcl (`tclsh.exe`) for SQLite source
   generation when `GDAL_SQLITE` is selected, Java JDK 8 and Apache Ant for Java
   bindings, and .NET 8 SDK for GDAL C# applications.
-- WiX Toolset 3.x under `wix`, or override `WIX_DIR`; NuGet CLI on `PATH` for
+- WiX Toolset 3.x under `wix`, or override `WIX_DIR`; NuGet CLI in `nuget\nuget.exe` or on `PATH` for
   the retained NuGet packaging path.
 
 The legacy local support inputs `regex-0.12`, `minizip`, `gdal`, `gperf`,

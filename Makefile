@@ -668,7 +668,7 @@ GDAL_CMAKE_TARGET = install
 !ENDIF
 
 !IFNDEF NUGET_COMPILER_VER
-NUGET_COMPILER_VER = 1929
+NUGET_COMPILER_VER = 1944
 !ENDIF
 
 NUGET_PROPERTIES = "gdalOutputX86=..\release-$(NUGET_COMPILER_VER);gdalOutputX64=..\release-$(NUGET_COMPILER_VER)-x64"
@@ -5451,6 +5451,9 @@ mapmanager-installer:
 
 
 gdal-nuget:
+    if not exist "$(BASE_DIR)\release-$(NUGET_COMPILER_VER)\bin\gdal.dll" (echo Missing x86 GDAL SDK for $(NUGET_COMPILER_VER) && exit /b 1)
+    if not exist "$(BASE_DIR)\release-$(NUGET_COMPILER_VER)-x64\bin\gdal.dll" (echo Missing x64 GDAL SDK for $(NUGET_COMPILER_VER) && exit /b 1)
+    set PATH=$(BASE_DIR)\nuget;$(PATH)
     cd nuget
     nuget pack GDAL.nuspec -version $(GDAL_RELEASE_VER) -Properties $(NUGET_PROPERTIES)
     nuget pack GDAL.Native.nuspec -version $(GDAL_RELEASE_VER) -Properties $(NUGET_PROPERTIES)

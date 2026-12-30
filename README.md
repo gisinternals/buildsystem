@@ -18,7 +18,7 @@ compiler scripts and adds timestamped plain-text logs and short summaries under
 build.bat
 build.bat x64 dev
 build.bat vc17x64 stable
-build.bat vc16x64 nuget
+build.bat vc17x64 nuget
 build.bat nmake vc15x64 dependencies ENABLE_DEPENDENCIES 1
 build.bat nmake vc15 dependencies ENABLE_DEPENDENCIES 1
 build.bat nmake vc17x64 build-tools
@@ -63,7 +63,8 @@ Supported arguments:
   followed by SDK/development packaging.
 - `rel` builds a release tag using the release numbers from `setversions.bat`.
 - `mapmanager` runs the MapManager packaging path where enabled.
-- `nuget` is handled by `makevc16x64.bat` and runs the release/NuGet path.
+- `nuget` packages existing x86 and x64 SDKs via `makevc17x64.bat`. The
+  legacy `vc16x64 nuget` command delegates to this VS 2022 entry point.
 
 Older scripts such as `makevc7.bat` through `makevc15x64.bat` are retained for
 previous compiler generations. The current aggregate runner uses only VS 2019
@@ -301,13 +302,16 @@ additional directories when more Python versions are installed. That target
 creates both the normal binary distribution and ZIP form for every listed
 interpreter.
 
+Place the NuGet CLI in `nuget\nuget.exe` or on PATH.
 NuGet manifests use output-directory properties instead of fixed paths.
-`NUGET_COMPILER_VER` defaults to `1929`, preserving the scheduled
-`makevc16x64.bat nuget` workflow. To package an already-built VS 2022 x86/x64
-pair instead, run:
+`NUGET_COMPILER_VER` defaults to `1944` (VS 2022). Build the matching x86 and
+x64 release SDKs before packaging. The VS 2022 x64 `rel` script invokes
+`makenuget.bat` after release packaging. For a local unsigned check with the
+GDAL version from `setversions.bat`, run in cmd.exe:
 
 ```bat
-build.bat nmake vc17x64 gdal-nuget NUGET_COMPILER_VER=1944 NO_SIGN=YES
+call setversions.bat
+build.bat nmake vc17x64 gdal-nuget GDAL_RELEASE_VER %gdal-release-ver% NO_SIGN YES NO_PUBLISH YES
 ```
 
 The native NuGet manifest uses wildcards for the VC runtime families so newer
@@ -444,7 +448,7 @@ makevc.bat
 makevc17x64.bat dev
 makevc17x64.bat stable
 makevc17x64.bat rel
-makevc16x64.bat nuget
+makevc17x64.bat nuget
 ```
 
 For one-off Makefile work, first enter the matching Visual Studio environment,

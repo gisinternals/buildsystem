@@ -9,6 +9,7 @@ release*
 
 # Ignore nuget packages
 /nuget/*.nupkg
+/nuget/nuget.exe
 
 # Ignore all files in the src folder and its subfolders
 /src/**

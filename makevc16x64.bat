@@ -1,3 +1,7 @@
+@if /I "%~1"=="nuget" (
+    call "%~dp0makevc17x64.bat" nuget
+    exit /b
+)
 @echo Setting environment for using Microsoft Visual Studio 2019 x64 tools.
 
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat"
@@ -11,7 +15,6 @@ if "%1" == "stable" @goto stable
 if "%1" == "rel" @goto rel
 if "%1" == "osgeo4w" @goto osgeo4w
 if "%1" == "mapmanager" @goto mapmanager
-if "%1" == "nuget" @goto rel
 
 set logid=%compiler%-dev
 set gdal-dir=gdal
@@ -94,15 +97,7 @@ set gdal-release-ver=%gdal_major%.%gdal_minor%.%gdal_rel%
 
 echo %pkg-version%
 
-if "%1" == "nuget" @goto nuget
-
 cmd /C makepackage-cmake.bat
-
-:nuget
-
-cmd /C makenuget.bat
-
-if "%1" == "nuget" @goto exit
 
 set logid=%compiler%-mapmanager-ms-%ms_version%
 cmd /C makemapmanager.bat

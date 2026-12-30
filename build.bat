@@ -15,9 +15,13 @@ if /I "%SELECTOR%"=="--help" goto :help
 if /I "%SELECTOR%"=="nmake" goto :nmake_entry
 
 set "BUILD_MODE=%~2"
-if /I "%BUILD_MODE%"=="nuget" if /I not "%SELECTOR%"=="vc16x64" (
-    echo ERROR: The NuGet path is supported only with selector vc16x64.
-    exit /b 2
+if /I "%BUILD_MODE%"=="nuget" (
+    set "BUILD_MODE=nuget"
+    if /I "%SELECTOR%"=="vc16x64" set "SELECTOR=vc17x64"
+    if /I not "!SELECTOR!"=="vc17x64" (
+        echo ERROR: Use vc17x64 for NuGet packaging.
+        exit /b 2
+    )
 )
 
 call :prepare_log "%SELECTOR%" "%BUILD_MODE%"
@@ -206,7 +210,7 @@ exit /b 0
 :usage
 echo Usage:
 echo   build.bat [all^|x86^|x64^|vs2019^|vs2022^|vc16^|vc16x64^|vc17^|vc17x64] [dev^|stable^|rel^|osgeo4w^|mapmanager]
-echo   build.bat vc16x64 nuget
+echo   build.bat vc17x64 nuget
 echo   build.bat nmake ^<vc15^|vc15x64^|vc16^|vc16x64^|vc17^|vc17x64^> ^<target^> [NAME=VALUE ...]
 echo.
 echo With no arguments, all four scheduled compiler scripts run in makevc.bat order.
