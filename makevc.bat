@@ -8,5 +8,7 @@ echo starting makevc17.bat
 cmd /c makevc17.bat
 echo starting makevc17x64.bat
 cmd /c makevc17x64.bat
-
-
+echo starting makevc18.bat
+cmd /c makevc18.bat
+echo starting makevc18x64.bat
+cmd /c makevc18x64.bat

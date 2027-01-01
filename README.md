@@ -6,7 +6,7 @@ dependencies, language bindings, installers, and release ZIP packages with
 `nmake` and Visual Studio toolchains.
 
 The normal scheduled entry point is `makevc.bat`. It runs the currently active
-Visual Studio 2019 and 2022 build scripts in sequence and writes dashboard logs
+Visual Studio 2019, 2022 and 2026 build scripts in sequence and writes dashboard logs
 under `C:\Inetpub\wwwroot\sdk\build-output`.
 
 `build.bat` is an optional operator wrapper. It does not replace the scheduled
@@ -24,7 +24,7 @@ build.bat nmake vc15 dependencies ENABLE_DEPENDENCIES 1
 build.bat nmake vc17x64 build-tools
 ```
 
-The first command runs all four compiler scripts in the same order as
+The first command runs all six compiler scripts in the same order as
 `makevc.bat`. Run `build.bat help` for all selectors. The direct `nmake` form is
 intended for focused maintenance targets and accepts additional `NAME=VALUE`
 arguments after the target.
@@ -37,6 +37,8 @@ arguments after the target.
 - `makevc16x64.bat`
 - `makevc17.bat`
 - `makevc17x64.bat`
+- `makevc18.bat`
+- `makevc18x64.bat`
 
 Each compiler script initializes the correct Visual Studio command environment
 with `vcvars32.bat` or `vcvars64.bat`, switches to drive `E:`, sets a compiler
@@ -67,9 +69,10 @@ Supported arguments:
   legacy `vc16x64 nuget` command delegates to this VS 2022 entry point.
 
 Older scripts such as `makevc7.bat` through `makevc15x64.bat` are retained for
-previous compiler generations. The current aggregate runner uses only VS 2019
-and VS 2022.
+previous compiler generations.
 
+Run `build.bat vs2026` for both architectures, or use `makevc18.bat` for x86
+and `makevc18x64.bat` for x64. Both accept `dev`, `stable` and `rel`.
 For a local VS 2026 build, use `build.bat nmake vc18x64 dependencies ENABLE_DEPENDENCIES 1`.
 The x86 selector is `vc18`. Set `VCVARS_VC18X64` or `VCVARS_VC18` to override the
 Community installation path. Use separate `SRC_DIR` roots for concurrent builds
@@ -224,6 +227,8 @@ sets `MSVC_VER`, selects the CMake generator, and derives the output directory:
 - x64 VS 2019: `release-1929-x64`
 - x86 VS 2022: `release-1944`
 - x64 VS 2022: `release-1944-x64`
+- x86 VS 2026 (14.52): `release-1952`
+- x64 VS 2026 (14.52): `release-1952-x64`
 
 The default install root is `C:\Inetpub\wwwroot\sdk`, while scheduled packages
 are copied to `C:\Inetpub\wwwroot\sdk\downloads`.
@@ -516,8 +521,8 @@ nmake package PKG_VERSION=gdal-mapserver INSTALL_DIR=C:\Inetpub\wwwroot\sdk\down
   output directories, for example `src\...` and `release-1944-x64`. The next
   run regenerates them from `config.opt`, the selected branches, and the
   Makefile targets.
-- The current VS 2022 MapManager calls are commented out in `makevc17.bat` and
-  `makevc17x64.bat`; VS 2019 scripts still call `makemapmanager.bat`.
+- VS 2019 scripts call `makemapmanager.bat`. MapManager is disabled for VS 2022
+  and VS 2026.
 
 ## Clean rebuild and recovery
 
@@ -525,7 +530,7 @@ For an upgrade validation, retain the previous production checkout and its
 packages. Start from a separate checkout and remove only that checkout's
 generated `src`, `release-*`, helper-tool, local-log, and source-archive trees.
 Never clean the active production directory. Provision the prerequisites, run
-the four compiler/architecture combinations with `NO_SIGN=YES NO_PUBLISH=YES`
+the six compiler/architecture combinations with `NO_SIGN=YES NO_PUBLISH=YES`
 and a staging `INSTALL_DIR`, then run stable, release, SDK/development, and
 NuGet packaging checks.
 
@@ -539,7 +544,7 @@ checkout.
 
 The final manual validation checklist is:
 
-1. `makevc.bat` still invokes VS2019/VS2022 x86/x64 in order and propagates
+1. `makevc.bat` still invokes VS2019/VS2022/VS2026 x86/x64 in order and propagates
    failures.
 2. Development, stable, `rel`, SDK/development, MapManager, and NuGet entry
    points retain their existing semantics.

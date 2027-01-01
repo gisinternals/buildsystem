@@ -36,16 +36,20 @@ if /I "%SELECTOR%"=="all" (
     call :run_script makevc16x64.bat || exit /b !ERRORLEVEL!
     call :run_script makevc17.bat || exit /b !ERRORLEVEL!
     call :run_script makevc17x64.bat || exit /b !ERRORLEVEL!
+    call :run_script makevc18.bat || exit /b !ERRORLEVEL!
+    call :run_script makevc18x64.bat || exit /b !ERRORLEVEL!
     exit /b 0
 )
 if /I "%SELECTOR%"=="x86" (
     call :run_script makevc16.bat || exit /b !ERRORLEVEL!
     call :run_script makevc17.bat || exit /b !ERRORLEVEL!
+    call :run_script makevc18.bat || exit /b !ERRORLEVEL!
     exit /b 0
 )
 if /I "%SELECTOR%"=="x64" (
     call :run_script makevc16x64.bat || exit /b !ERRORLEVEL!
     call :run_script makevc17x64.bat || exit /b !ERRORLEVEL!
+    call :run_script makevc18x64.bat || exit /b !ERRORLEVEL!
     exit /b 0
 )
 if /I "%SELECTOR%"=="vs2019" (
@@ -56,6 +60,11 @@ if /I "%SELECTOR%"=="vs2019" (
 if /I "%SELECTOR%"=="vs2022" (
     call :run_script makevc17.bat || exit /b !ERRORLEVEL!
     call :run_script makevc17x64.bat || exit /b !ERRORLEVEL!
+    exit /b 0
+)
+if /I "%SELECTOR%"=="vs2026" (
+    call :run_script makevc18.bat || exit /b !ERRORLEVEL!
+    call :run_script makevc18x64.bat || exit /b !ERRORLEVEL!
     exit /b 0
 )
 if /I "%SELECTOR%"=="vc16" (
@@ -70,8 +79,16 @@ if /I "%SELECTOR%"=="vc17" (
     call :run_script makevc17.bat
     exit /b !ERRORLEVEL!
 )
+if /I "%SELECTOR%"=="vc18" (
+    call :run_script makevc18.bat
+    exit /b !ERRORLEVEL!
+)
 if /I "%SELECTOR%"=="vc17x64" (
     call :run_script makevc17x64.bat
+    exit /b !ERRORLEVEL!
+)
+if /I "%SELECTOR%"=="vc18x64" (
+    call :run_script makevc18x64.bat
     exit /b !ERRORLEVEL!
 )
 
@@ -214,11 +231,11 @@ exit /b 0
 
 :usage
 echo Usage:
-echo   build.bat [all^|x86^|x64^|vs2019^|vs2022^|vc16^|vc16x64^|vc17^|vc17x64] [dev^|stable^|rel^|osgeo4w^|mapmanager]
+echo   build.bat [all^|x86^|x64^|vs2019^|vs2022^|vs2026^|vc16^|vc16x64^|vc17^|vc17x64^|vc18^|vc18x64] [dev^|stable^|rel^|osgeo4w^|mapmanager]
 echo   build.bat vc17x64 nuget
 echo   build.bat nmake ^<vc15^|vc15x64^|vc16^|vc16x64^|vc17^|vc17x64^|vc18^|vc18x64^> ^<target^> [NAME=VALUE ...]
 echo.
-echo With no arguments, all four scheduled compiler scripts run in makevc.bat order.
+echo With no arguments, all six scheduled compiler scripts run in makevc.bat order.
 echo The wrapper adds local logs under doc\build-logs; existing dashboard logs remain active.
 exit /b 2
 
