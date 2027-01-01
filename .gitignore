@@ -13,6 +13,8 @@ release*
 
 # Ignore all files in the src folder and its subfolders
 /src/**
+/src-20??????/
+/src-vc18-next/
 
 # Ignore FileGDB SDK
 /support/FileGDB*

@@ -524,9 +524,12 @@ VCDIR=$(VCINSTALLDIR)
 SETARGV = "$(VCDIR)\lib\amd64\setargv.obj"
 !ELSE
 SETARGV = "$(VCDIR)\lib\setargv.obj"
-# last version that supports Win32
-MYSQL_BRANCH = mysql-cluster-8.1.0
 !ENDIF
+!ENDIF
+
+!IFNDEF WIN64
+# MySQL 8.2 and later require a 64-bit platform.
+MYSQL_BRANCH = mysql-cluster-8.1.0
 !ENDIF
 
 !IF $(MSVC_VER) <= 1900
@@ -566,20 +569,20 @@ SWIG_DIR = $(SRC_DIR)\swig
 SWIG_EXE = $(BASE_DIR)\$(SWIG_DIR)\swigwin-$(SWIG_VER)\swig.exe
 
 !IFNDEF WINFLEXBISON_VER
-WINFLEXBISON_VER = 2.5.25
+WINFLEXBISON_VER = 2.5.26
 !ENDIF
 !IFNDEF PKGCONFIGLITE_VER
 PKGCONFIGLITE_VER = 0.28-1
 !ENDIF
 !IFNDEF CMAKE_TOOL_VER
-CMAKE_TOOL_VER = 4.4.4
+CMAKE_TOOL_VER = 4.5.2
 !ENDIF
 !IFNDEF NINJA_TOOL_VER
 NINJA_TOOL_VER = 1.13.2
 !ENDIF
 
 WINFLEXBISON_SRC = https://github.com/lexxmark/winflexbison/releases/download/v$(WINFLEXBISON_VER)/win_flex_bison-$(WINFLEXBISON_VER).zip
-WINFLEXBISON_DIR = $(SRC_DIR)\winflexbison
+WINFLEXBISON_DIR = $(SRC_DIR)\winflexbison\$(WINFLEXBISON_VER)
 WINFLEXBISON_FLEX_EXE = $(BASE_DIR:\=/)/$(WINFLEXBISON_DIR:\=/)/win_flex.exe
 WINFLEXBISON_BISON_EXE = $(BASE_DIR:\=/)/$(WINFLEXBISON_DIR:\=/)/win_bison.exe
 WINFLEXBISON_PREREQ =
@@ -1847,7 +1850,7 @@ $(ZLIB_LIB): $(CMAKE_TOOL_PREREQ) $(MSVCRT_DLL)
     cd $(BASE_DIR)\$(ZLIB_DIR)
     git reset --hard HEAD
     git checkout $(ZLIB_BRANCH)
-    powershell -Command "(Get-Content CMakeLists.txt) -replace 'OUTPUT_NAME z\)', 'OUTPUT_NAME zlib)' | Set-Content -Encoding ASCII CMakeLists.txt"
+    powershell -Command "(Get-Content CMakeLists.txt) -replace 'OUTPUT_NAME (lib)?z\)', 'OUTPUT_NAME zlib)' -replace 'ARCHIVE_OUTPUT_NAME (lib)?z\$$\{zlib_static_suffix\}', 'ARCHIVE_OUTPUT_NAME zlibstatic' | Set-Content -Encoding ASCII CMakeLists.txt"
 !IFNDEF NO_CLEAN
     if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
@@ -1856,7 +1859,7 @@ $(ZLIB_LIB): $(CMAKE_TOOL_PREREQ) $(MSVCRT_DLL)
 !IFNDEF NO_BUILD
     $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(OUTPUT_DIR)"
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
-    if exist $(OUTPUT_DIR)\lib\zs.lib copy /Y $(OUTPUT_DIR)\lib\zs.lib $(OUTPUT_DIR)\lib\zlibstatic.lib
+    if not exist $(ZLIB_LIB) exit /b 1
 !ENDIF
     rem xcopy /Y install\bin\*.dll $(OUTPUT_DIR)\bin
     rem xcopy /Y install\lib\*.lib $(OUTPUT_DIR)\lib
@@ -2596,13 +2599,21 @@ $(PROJ_DATA):
     @echo $(PROJ_DATA_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
 !ENDIF
 
-$(SQLITE_LIB): $(CURL_EXE) $(MSVCRT_DLL)
+SQLITE_PIN_STAMP = $(OUTPUT_DIR)\build\sqlite-$(SQLITE_VER).pin
+$(SQLITE_PIN_STAMP): $(OUTPUT_DIR)
+    @echo SQLITE_VER=$(SQLITE_VER) > $(SQLITE_PIN_STAMP)
+
+$(SQLITE_LIB): $(SQLITE_PIN_STAMP) $(CURL_EXE) $(MSVCRT_DLL)
 !IFDEF SQLITE_ENABLED
     SET PATH=$(OUTPUT_DIR)\bin;$(PATH)
     SET CURL_CA_BUNDLE=$(CURL_CA_BUNDLE)
     if not exist $(SQLITE_DIR) mkdir $(SQLITE_DIR)
     cd $(SQLITE_DIR)
-    if not exist sqlite $(CURL_EXE) -L $(CURL_DOWNLOAD_SSL_OPT) -o "sqlite.zip" "$(SQLITE_SRC)" & 7z x -y sqlite.zip
+    if not exist $(SQLITE_VER) mkdir $(SQLITE_VER)
+    cd $(SQLITE_VER)
+    if not exist sqlite\VERSION $(CURL_EXE) -fL $(CURL_DOWNLOAD_SSL_OPT) -o "sqlite.zip" "$(SQLITE_SRC)"
+    if not exist sqlite\VERSION 7z x -y sqlite.zip
+    powershell -NoProfile -Command "if ([IO.File]::ReadAllText('sqlite\VERSION').Trim() -ne '$(SQLITE_VER)') { throw 'SQLite version mismatch' }"
 !IFNDEF NO_CLEAN
     if exist build rmdir /S /Q build
 !ENDIF
@@ -4112,7 +4123,7 @@ $(FITS_LIB): $(MSVCRT_DLL)
     xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install\bin\cfitsio.dll $(OUTPUT_DIR)\bin
     xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install\lib\cfitsio.lib $(OUTPUT_DIR)\lib
     xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install\include\fitsio.h $(OUTPUT_DIR)\include
-    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\cmake\install\include\longnam.h $(OUTPUT_DIR)\include
+    xcopy /Y $(BASE_DIR)\$(FITS_DIR)\$(FITS_VER)\$(CMAKE_BUILDDIR)\install\include\longnam.h $(OUTPUT_DIR)\include
 	cd $(BASE_DIR)
 !ELSE
     @echo $(FITS_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
@@ -4188,7 +4199,7 @@ $(HDF5_LIB): $(MSVCRT_DLL) $(SZIP_LIB) $(ZLIB_LIB)
     if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
 	cd $(CMAKE_BUILDDIR)
 !IFNDEF NO_BUILD
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(HDF5_DIR)\$(CMAKE_BUILDDIR)\install" "-DHDF5_ENABLE_Z_LIB_SUPPORT=ON" "-DZLIB_INCLUDE_DIR=$(OUTPUT_DIR)\include" "-DZLIB_LIBRARY=$(ZLIB_LIB)" "-DHDF5_ENABLE_SZIP_SUPPORT=ON" "-DSZIP_DIR=$(BASE_DIR)\$(SZIP_DIR)\$(SZIP_VER)\cmake\install\cmake" "-DBUILD_SHARED_LIBS=ON" "-DHDF5_BUILD_HL_LIB=ON" "-DHDF5_BUILD_CPP_LIB=ON" "-DHDF5_BUILD_EXAMPLES=OFF" "-DHDF5_BUILD_TOOLS=OFF" "-DCMAKE_C_STANDARD_LIBRARIES=$(SZIP_LIB) $(ZLIB_LIB) kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib"
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(HDF5_DIR)\$(CMAKE_BUILDDIR)\install" "-DHDF5_ENABLE_Z_LIB_SUPPORT=ON" "-DZLIB_INCLUDE_DIR=$(OUTPUT_DIR)\include" "-DZLIB_LIBRARY=$(ZLIB_LIB)" "-DHDF5_ENABLE_SZIP_SUPPORT=ON" "-DSZIP_DIR=$(BASE_DIR)\$(SZIP_DIR)\$(SZIP_VER)\cmake\install\cmake" "-DBUILD_SHARED_LIBS=ON" "-DHDF5_BUILD_HL_LIB=ON" "-DHDF5_BUILD_CPP_LIB=ON" "-DHDF5_BUILD_EXAMPLES=OFF" "-DHDF5_BUILD_TOOLS=OFF" "-DBUILD_TESTING=OFF" "-DCMAKE_C_STANDARD_LIBRARIES=$(SZIP_LIB) $(ZLIB_LIB) kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib"
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
     xcopy /Y install\lib\*.lib $(OUTPUT_DIR)\lib
@@ -4225,7 +4236,7 @@ $(KEA_LIB): $(MSVCRT_DLL) $(HDF5_LIB)
     @echo $(KEA_LIB) is outdated, but the build was suppressed! Remove this file to force rebuild.
 !ENDIF
 
-$(NETCDF_LIB): $(MSVCRT_DLL) $(HDF5_LIB) $(CURL_LIB) $(ZLIB_LIB)
+$(NETCDF_LIB): $(MSVCRT_DLL) $(HDF5_LIB) $(CURL_LIB) $(ZLIB_LIB) $(LIBXML2_LIB)
 !IFDEF NETCDF_ENABLED
     if not exist $(NETCDF_DIR) git clone -b $(NETCDF_BRANCH) $(NETCDF_SRC) $(NETCDF_DIR)
     cd $(BASE_DIR)\$(NETCDF_DIR)
@@ -4239,7 +4250,9 @@ $(NETCDF_LIB): $(MSVCRT_DLL) $(HDF5_LIB) $(CURL_LIB) $(ZLIB_LIB)
     if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
 	cd $(CMAKE_BUILDDIR)
 !IFNDEF NO_BUILD
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR:\=/)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(NETCDF_DIR)\$(CMAKE_BUILDDIR)\install" "-DHDF5_DIR=$(OUTPUT_DIR)\cmake\hdf5" "-DBUILD_SHARED_LIBS=ON" "-DENABLE_HDF4=ON" "-DHDF4_DF_LIB=$(OUTPUT_DIR)\lib\hdf.lib" "-DHDF4_MFHDF_LIB=$(OUTPUT_DIR)\lib\mfhdf.lib" "-DMFHDF_H_INCLUDE_DIR=$(OUTPUT_DIR)\include\hdf4"
+    rem netCDF 4.10 includes both libxml2/libxml/parser.h and libxml/tree.h.
+    xcopy /Y /I /S $(OUTPUT_DIR)\include\libxml\*.h libxml2\libxml
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR:\=/)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(NETCDF_DIR)\$(CMAKE_BUILDDIR)\install" "-DHDF5_DIR=$(OUTPUT_DIR)\cmake\hdf5" "-DBUILD_SHARED_LIBS=ON" "-DNETCDF_ENABLE_TESTS=OFF" "-DNETCDF_ENABLE_HDF4=ON" "-DHDF4_DF_LIB=$(OUTPUT_DIR)\lib\hdf.lib" "-DHDF4_MFHDF_LIB=$(OUTPUT_DIR)\lib\mfhdf.lib" "-DMFHDF_H_INCLUDE_DIR=$(OUTPUT_DIR)\include\hdf4"
 	xcopy /Y $(OUTPUT_DIR)\lib\szip.lib $(BASE_DIR)\$(NETCDF_DIR)\$(CMAKE_BUILDDIR)\liblib
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target install
 !ENDIF
@@ -4438,6 +4451,10 @@ $(LIBKML_LIBS): $(URIPARSER_LIB) $(LIBEXPAT_LIB) $(ZLIB_LIB) $(BOOST_HEADERS)
     @echo $(LIBKML_LIBS) is outdated, but the build was suppressed! Remove this file to force rebuild.
 !ENDIF
 
+!IF "$(MYSQL_BRANCH)" == "mysql-cluster-8.1.0"
+MYSQL_BOOST_OPT = "-DDOWNLOAD_BOOST=1" "-DWITH_BOOST=$(BASE_DIR)\$(SRC_DIR)\mysql-boost"
+!ENDIF
+
 $(MYSQL_LIB): $(OPENSSL_LIB)
 !IFDEF LIBKML_ENABLED
     SET PATH=$(OUTPUT_DIR)\bin;$(PATH)
@@ -4445,20 +4462,26 @@ $(MYSQL_LIB): $(OPENSSL_LIB)
     cd $(MYSQL_DIR)
     git reset --hard HEAD
     git checkout $(MYSQL_BRANCH)
+!IF "$(MYSQL_BRANCH)" == "mysql-cluster-8.1.0"
     powershell -NoProfile -Command "(gc cmake\boost.cmake) -replace 'https://boostorg.jfrog.io/artifactory/main/release', 'https://archives.boost.io/release' | Out-File -encoding ASCII cmake\boost.cmake"
+!ENDIF
 !IFNDEF NO_CLEAN
     if exist $(CMAKE_BUILDDIR) rd /Q /S $(CMAKE_BUILDDIR)
 !ENDIF
     if not exist $(CMAKE_BUILDDIR) mkdir $(CMAKE_BUILDDIR)
 	cd $(CMAKE_BUILDDIR)
 !IFNDEF NO_BUILD
-    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(MYSQL_DIR)\$(CMAKE_BUILDDIR)\install" "-DDOWNLOAD_BOOST=1" "-DWITH_BOOST=$(BASE_DIR)\src\mysql-boost" "-DWITHOUT_SERVER=1" "-DFORCE_UNSUPPORTED_COMPILER=1"
+    $(CMAKE_EXE) ..\ -G $(CMAKE_GENERATOR) "-DCMAKE_PREFIX_PATH=$(OUTPUT_DIR)" "-DCMAKE_INSTALL_PREFIX=$(BASE_DIR)\$(MYSQL_DIR)\$(CMAKE_BUILDDIR)\install" $(MYSQL_BOOST_OPT) "-DWITHOUT_SERVER=1" "-DFORCE_UNSUPPORTED_COMPILER=1"
     $(CMAKE_EXE) --build . --config $(BUILD_CONFIG) --target libmysql  
 !ENDIF
     xcopy /Y $(BASE_DIR)\$(MYSQL_DIR)\$(CMAKE_BUILDDIR)\libmysql\$(BUILD_CONFIG)\*.lib $(OUTPUT_DIR)\lib
 	xcopy /Y $(BASE_DIR)\$(MYSQL_DIR)\$(CMAKE_BUILDDIR)\library_output_directory\$(BUILD_CONFIG)\*.dll $(OUTPUT_DIR)\bin
 	xcopy /Y $(BASE_DIR)\$(MYSQL_DIR)\include\*.h $(OUTPUT_DIR)\include
+!IF "$(MYSQL_BRANCH)" == "mysql-cluster-8.1.0"
     xcopy /Y $(BASE_DIR)\$(MYSQL_DIR)\libbinlogevents\export\*.h $(OUTPUT_DIR)\include
+!ELSE
+    xcopy /Y $(BASE_DIR)\$(MYSQL_DIR)\libs\mysql\binlog\event\export\*.h $(OUTPUT_DIR)\include
+!ENDIF
 	xcopy /Y $(BASE_DIR)\$(MYSQL_DIR)\$(CMAKE_BUILDDIR)\include\my*.h $(OUTPUT_DIR)\include
 	if not exist $(OUTPUT_DIR)\include\mysql mkdir $(OUTPUT_DIR)\include\mysql
     xcopy /Y $(BASE_DIR)\$(MYSQL_DIR)\include\mysql\*.h $(OUTPUT_DIR)\include\mysql

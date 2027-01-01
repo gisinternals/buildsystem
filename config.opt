@@ -91,9 +91,9 @@ SRC_DIR = src
 # Build helper versions. CMAKE_EXE, NINJA_EXE, MESON_EXE, PGSQL_FLEX_EXE,
 # PGSQL_BISON_EXE and PKG_CONFIG_EXE may be overridden by administrators.
 SWIG_VER = 4.0.2
-CMAKE_TOOL_VER = 4.4.4
+CMAKE_TOOL_VER = 4.5.2
 NINJA_TOOL_VER = 1.13.2
-WINFLEXBISON_VER = 2.5.25
+WINFLEXBISON_VER = 2.5.26
 PKGCONFIGLITE_VER = 0.28-1
 
 # Downloads validate TLS certificates by default. Define INSECURE_DOWNLOADS
@@ -101,7 +101,7 @@ PKGCONFIGLITE_VER = 0.28-1
 #INSECURE_DOWNLOADS = YES
 
 ZLIB_DIR = $(SRC_DIR)\zlib
-ZLIB_BRANCH = v1.3.2
+ZLIB_BRANCH = v1.4
 ZLIB_SRC = https://github.com/madler/zlib.git
 
 OPENSSL_DIR = $(SRC_DIR)\openssl
@@ -109,10 +109,10 @@ OPENSSL_BRANCH = openssl-3.6.5
 OPENSSL_SRC = https://github.com/openssl/openssl.git
 
 CURL_DIR = $(SRC_DIR)\curl
-CURL_BRANCH = curl-8_23_0
-CURL_VERSION = 8.23.0
+CURL_BRANCH = curl-8_24_0
+CURL_VERSION = 8.24.0
 #CURL_SRC = https://github.com/curl/curl.git
-CURL_SRC = https://curl.se/download/curl-8.23.0.zip
+CURL_SRC = https://curl.se/download/curl-$(CURL_VERSION).zip
 
 LIBPNG_DIR = $(SRC_DIR)\libpng
 LIBPNG_VER = lpng1659
@@ -128,15 +128,15 @@ FREETYPE_BRANCH = VER-2-15-0
 FREETYPE_SRC = https://github.com/freetype/freetype.git
 
 HARFBUZZ_DIR = $(SRC_DIR)\harfbuzz
-HARFBUZZ_BRANCH = 12.3.0
+HARFBUZZ_BRANCH = 15.2.0
 HARFBUZZ_SRC = https://github.com/harfbuzz/harfbuzz.git
 
 GEOS_DIR = $(SRC_DIR)\geos
-GEOS_BRANCH = 3.14.1
+GEOS_BRANCH = 3.15.1
 GEOS_SRC = https://github.com/libgeos/geos.git
 
 FRIBIDI_DIR = $(SRC_DIR)\fribidi
-FRIBIDI_BRANCH = v1.0.17
+FRIBIDI_BRANCH = v1.0.18
 FRIBIDI_SRC = https://github.com/fribidi/fribidi.git
 
 LIBICONV_DIR = $(SRC_DIR)\libiconv
@@ -145,7 +145,7 @@ LIBICONV_VERSION = 1.19
 LIBICONV_SRC = https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.19.tar.gz
 
 PGSQL_DIR = $(SRC_DIR)\postgres
-PGSQL_BRANCH = REL_18_6
+PGSQL_BRANCH = REL_18_7
 PGSQL_SRC = https://github.com/postgres/postgres.git
 
 PROJ4_DIR = $(SRC_DIR)\proj4
@@ -155,16 +155,16 @@ PROJ6_BRANCH = 6.3.2
 PROJ7_DIR = $(SRC_DIR)\proj7
 PROJ7_BRANCH = 7.2.1
 PROJ9_DIR = $(SRC_DIR)\proj9
-PROJ9_BRANCH = 9.9.0
+PROJ9_BRANCH = 9.9.1
 PROJ_SRC = https://github.com/OSGeo/PROJ.git
 
 PROJ_DATA_DIR = $(SRC_DIR)\proj-data
-PROJ_DATA_BRANCH = 1.25.0
+PROJ_DATA_BRANCH = 1.26.0
 PROJ_DATA_SRC = https://github.com/OSGeo/PROJ-data.git
 
 SQLITE_DIR = $(SRC_DIR)\sqlite
-SQLITE_VER = 3.54.1
-SQLITE_SRC = https://www.sqlite.org/src/zip/sqlite.zip?r=release
+SQLITE_VER = 3.55.0
+SQLITE_SRC = https://www.sqlite.org/src/zip/sqlite.zip?r=version-$(SQLITE_VER)
 
 SPATIALITE_DIR = $(SRC_DIR)\spatialite
 SPATIALITE_VER = libspatialite-5.1.0
@@ -175,11 +175,11 @@ FREEXL_VER = freexl-2.0.0
 FREEXL_SRC = https://www.gaia-gis.it/gaia-sins/freexl-sources/freexl-2.0.0.zip
 
 APR_DIR = $(SRC_DIR)\apr
-APR_VER = apr-1.7.4
+APR_VER = apr-1.7.6
 APR_SRC = https://archive.apache.org/dist/apr/$(APR_VER)-win32-src.zip
 
 APRUTIL_DIR = $(SRC_DIR)\apr-util
-APRUTIL_VER = apr-util-1.6.3
+APRUTIL_VER = apr-util-1.6.6
 APRUTIL_SRC = https://archive.apache.org/dist/apr/$(APRUTIL_VER)-win32-src.zip
 
 PCRE_DIR = $(SRC_DIR)\pcre
@@ -187,7 +187,7 @@ PCRE_VER = pcre-8.45
 PCRE_SRC = https://sourceforge.net/projects/pcre/files/pcre/8.45/pcre-8.45.zip/download
 
 HTTPD_DIR = $(SRC_DIR)\httpd
-HTTPD_VER = httpd-2.4.66
+HTTPD_VER = httpd-2.4.72
 HTTPD_SRC = https://archive.apache.org/dist/httpd/$(HTTPD_VER).tar.gz
 
 LIBRTTOPO_DIR = $(SRC_DIR)\librttopo
@@ -198,7 +198,7 @@ LIBRTTOPO_SRC = https://git.osgeo.org/gitea/rttopo/librttopo.git
 GDAL_DIR = $(SRC_DIR)\gdal
 !ENDIF
 !IFNDEF GDAL_BRANCH
-GDAL_BRANCH = v3.13.3
+GDAL_BRANCH = v3.13.4
 !ENDIF
 GDAL_SRC = https://github.com/OSGeo/gdal.git
 
@@ -206,7 +206,7 @@ GDAL_SRC = https://github.com/OSGeo/gdal.git
 MAPSERVER_DIR = $(SRC_DIR)\mapserver
 !ENDIF
 !IFNDEF MAPSERVER_BRANCH
-MAPSERVER_BRANCH = rel-8-6-6
+MAPSERVER_BRANCH = rel-8-6-7
 !ENDIF
 MAPSERVER_SRC = https://github.com/mapserver/mapserver.git
 
@@ -226,7 +226,7 @@ LIBWEBP_BRANCH = v1.6.0
 LIBWEBP_SRC = https://chromium.googlesource.com/webm/libwebp
 
 ZSTD_DIR = $(SRC_DIR)\zstd
-ZSTD_BRANCH = v1.5.7
+ZSTD_BRANCH = v1.6.0
 ZSTD_SRC = https://github.com/facebook/zstd.git
 
 MUPARSER_DIR = $(SRC_DIR)\muparser
@@ -238,7 +238,7 @@ XERCES_BRANCH = v3.3.0
 XERCES_SRC = https://github.com/apache/xerces-c.git
 
 LIBEXPAT_DIR = $(SRC_DIR)\libexpat
-LIBEXPAT_BRANCH = R_2_9_0
+LIBEXPAT_BRANCH = R_2_11_0
 LIBEXPAT_SRC = https://github.com/libexpat/libexpat.git
 
 PROTOBUF_DIR = $(SRC_DIR)\protobuf
@@ -276,8 +276,8 @@ PIXMAN_VER = pixman-0.46.4
 PIXMAN_SRC = https://www.cairographics.org/releases/pixman-0.46.4.tar.gz
 
 CAIRO_DIR = $(SRC_DIR)\cairo
-CAIRO_VER = cairo-1.18.4
-CAIRO_SRC = https://www.cairographics.org/releases/cairo-1.18.4.tar.xz
+CAIRO_VER = cairo-1.18.6
+CAIRO_SRC = https://www.cairographics.org/releases/$(CAIRO_VER).tar.xz
 
 FONTCONFIG_DIR = $(SRC_DIR)\fontconfig
 FONTCONFIG_VER = fontconfig-2.16.0
@@ -300,7 +300,7 @@ LIBTIFF_BRANCH = v4.7.2
 LIBTIFF_SRC = https://gitlab.com/libtiff/libtiff.git
 
 LIBGEOTIFF_DIR = $(SRC_DIR)\libgeotiff
-LIBGEOTIFF_BRANCH = 1.7.4
+LIBGEOTIFF_BRANCH = 1.7.5
 LIBGEOTIFF_SRC = https://github.com/OSGeo/libgeotiff.git
 
 OPENJPEG_DIR = $(SRC_DIR)\openjpeg
@@ -312,7 +312,7 @@ POPPLER_BRANCH = poppler-0.89.0
 POPPLER_SRC = https://gitlab.freedesktop.org/poppler/poppler.git
 
 FCGI_DIR = $(SRC_DIR)\fcgi
-FCGI_BRANCH = 2.4.7
+FCGI_BRANCH = 2.4.11
 FCGI_SRC = https://github.com/FastCGI-Archives/fcgi2.git
 
 GIFLIB_DIR = $(SRC_DIR)\giflib
@@ -324,19 +324,19 @@ LIBKML_BRANCH = 1.3.0
 LIBKML_SRC =https://github.com/libkml/libkml.git
 
 MYSQL_DIR = $(SRC_DIR)\mysql
-MYSQL_BRANCH = mysql-cluster-8.1.0
+MYSQL_BRANCH = mysql-cluster-8.4.13
 MYSQL_SRC =https://github.com/mysql/mysql-server.git
 
 HDF5_DIR = $(SRC_DIR)\hdf5
-HDF5_BRANCH = hdf5-1_14_3
+HDF5_BRANCH = hdf5_1.14.6
 HDF5_SRC = https://github.com/HDFGroup/hdf5.git
 
 KEA_DIR = $(SRC_DIR)\kealib
-KEA_BRANCH = kealib-1.4.14
+KEA_BRANCH = kealib-1.6.2
 KEA_SRC =https://github.com/ubarsc/kealib.git
 
 NETCDF_DIR = $(SRC_DIR)\netcdf
-NETCDF_BRANCH = v4.8.1
+NETCDF_BRANCH = v4.10.1
 NETCDF_SRC =https://github.com/Unidata/netcdf-c.git
 
 OGDI_DIR = $(SRC_DIR)\ogdi

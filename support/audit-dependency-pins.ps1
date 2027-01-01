@@ -80,7 +80,7 @@ $components = @(
     @{ Name='protobuf 3'; Variable='PROTOBUF_BRANCH'; Source='https://github.com/protocolbuffers/protobuf.git'; Pattern='^v3\.\d+\.\d+$' },
     @{ Name='protobuf-c'; Variable='PROTOBUF_C_BRANCH'; Source='https://github.com/protobuf-c/protobuf-c.git'; Pattern='^v\d+\.\d+\.\d+$' },
     @{ Name='HDF4'; Variable='HDF4_BRANCH'; Source='https://github.com/HDFGroup/hdf4.git'; Pattern='^hdf-4_\d+_\d+$' },
-    @{ Name='HDF5 1.14'; Variable='HDF5_BRANCH'; Source='https://github.com/HDFGroup/hdf5.git'; Pattern='^hdf5-1_14_\d+$' },
+    @{ Name='HDF5 1.14'; Variable='HDF5_BRANCH'; Source='https://github.com/HDFGroup/hdf5.git'; Pattern='^hdf5[-_]1[._]14[._]\d+(?:\.\d+)?$' },
     @{ Name='libtiff'; Variable='LIBTIFF_BRANCH'; Source='https://gitlab.com/libtiff/libtiff.git'; Pattern='^v\d+\.\d+\.\d+$' },
     @{ Name='libgeotiff'; Variable='LIBGEOTIFF_BRANCH'; Source='https://github.com/OSGeo/libgeotiff.git'; Pattern='^\d+\.\d+\.\d+$' },
     @{ Name='OpenJPEG'; Variable='OPENJPEG_BRANCH'; Source='https://github.com/uclouvain/openjpeg.git'; Pattern='^v\d+\.\d+\.\d+$' },
@@ -91,7 +91,7 @@ $components = @(
     @{ Name='NetCDF'; Variable='NETCDF_BRANCH'; Source='https://github.com/Unidata/netcdf-c.git'; Pattern='^v\d+\.\d+\.\d+$' },
     @{ Name='OGDI'; Variable='OGDI_BRANCH'; Source='https://github.com/libogdi/ogdi.git'; Pattern='^ogdi_\d+_\d+_\d+$' },
     @{ Name='Boost'; Variable='BOOST_BRANCH'; Source='https://github.com/boostorg/boost.git'; Pattern='^boost-\d+\.\d+\.\d+$' },
-    @{ Name='SWIG'; Variable='SWIG_VER'; CurrentFallback='4.0.2'; Source='https://github.com/swig/swig.git'; Pattern='^rel-\d+\.\d+\.\d+$' },
+    @{ Name='SWIG'; Variable='SWIG_VER'; CurrentFallback='4.0.2'; Source='https://github.com/swig/swig.git'; Pattern='^(?:rel-|v)\d+\.\d+\.\d+$' },
     @{ Name='CMake'; Variable='CMAKE_TOOL_VER'; CurrentFallback='not pinned'; Source='https://github.com/Kitware/CMake.git'; Pattern='^v4\.\d+\.\d+$' },
     @{ Name='Ninja'; Variable='NINJA_TOOL_VER'; CurrentFallback='not pinned'; Source='https://github.com/ninja-build/ninja.git'; Pattern='^v\d+\.\d+\.\d+$' },
     @{ Name='WinFlexBison'; Variable='WINFLEXBISON_VER'; CurrentFallback='not pinned'; Source='https://github.com/lexxmark/winflexbison.git'; Pattern='^v\d+\.\d+\.\d+$' }
@@ -123,10 +123,17 @@ $audit = foreach ($component in $components) {
     }
 }
 
+# Archive-only releases last checked on 2026-12-31. Keep the date of the
+# manual check separate from the live Git query timestamps.
+$archiveCheckedAt = '2026-12-31'
 $manualAudit = @(
-    [pscustomobject]@{ name='IJG JPEG'; variable='JPEG_VER'; current=$variables['JPEG_VER']; pinOwner='config.opt'; latest='jpeg-10'; source='https://ijg.org/'; checkedAt=(Get-Date).ToString('o'); error=$null },
-    [pscustomobject]@{ name='GNU libiconv'; variable='LIBICONV_VER'; current=$variables['LIBICONV_VER']; pinOwner='config.opt'; latest='libiconv-1.19'; source='https://ftp.gnu.org/pub/gnu/libiconv/'; checkedAt=(Get-Date).ToString('o'); error=$null },
-    [pscustomobject]@{ name='SQLite'; variable='SQLITE_VER'; current=$variables['SQLITE_VER']; pinOwner='config.opt'; latest='3.54.1'; source='https://www.sqlite.org/chronology.html'; checkedAt=(Get-Date).ToString('o'); error=$null }
+    [pscustomobject]@{ name='APR'; variable='APR_VER'; current=$variables['APR_VER']; pinOwner='config.opt'; latest='apr-1.7.6'; source='https://archive.apache.org/dist/apr/'; checkedAt=$archiveCheckedAt; error=$null },
+    [pscustomobject]@{ name='APR-util'; variable='APRUTIL_VER'; current=$variables['APRUTIL_VER']; pinOwner='config.opt'; latest='apr-util-1.6.6'; source='https://archive.apache.org/dist/apr/'; checkedAt=$archiveCheckedAt; error=$null },
+    [pscustomobject]@{ name='HTTPD'; variable='HTTPD_VER'; current=$variables['HTTPD_VER']; pinOwner='config.opt'; latest='httpd-2.4.72'; source='https://downloads.apache.org/httpd/'; checkedAt=$archiveCheckedAt; error=$null },
+    [pscustomobject]@{ name='Cairo'; variable='CAIRO_VER'; current=$variables['CAIRO_VER']; pinOwner='config.opt'; latest='cairo-1.18.6'; source='https://www.cairographics.org/releases/'; checkedAt=$archiveCheckedAt; error=$null },
+    [pscustomobject]@{ name='IJG JPEG'; variable='JPEG_VER'; current=$variables['JPEG_VER']; pinOwner='config.opt'; latest='jpeg-10'; source='https://ijg.org/'; checkedAt=$archiveCheckedAt; error=$null },
+    [pscustomobject]@{ name='GNU libiconv'; variable='LIBICONV_VER'; current=$variables['LIBICONV_VER']; pinOwner='config.opt'; latest='libiconv-1.19'; source='https://ftp.gnu.org/pub/gnu/libiconv/'; checkedAt=$archiveCheckedAt; error=$null },
+    [pscustomobject]@{ name='SQLite'; variable='SQLITE_VER'; current=$variables['SQLITE_VER']; pinOwner='config.opt'; latest='3.55.0'; source='https://www.sqlite.org/chronology.html'; checkedAt=$archiveCheckedAt; error=$null }
 )
 $audit = @($audit) + $manualAudit
 
@@ -151,7 +158,7 @@ foreach ($item in $audit) {
     $lines.Add('| ' + $item.name + ' | `' + $item.variable + '` | ' + $currentText + ' | ' + $item.pinOwner + ' | ' + $latestText + ' | ' + $status + ' | ' + $item.source + ' |')
 }
 $lines.Add('')
-$lines.Add('The IJG JPEG, GNU libiconv, and SQLite rows were checked on their authoritative release pages because their configured sources are archives or do not expose suitable release tags. Other archive-only dependencies and commercial SDKs still require manual verification. A newer tag is a review candidate, not automatic approval to change an ABI or supported compatibility line.')
+$lines.Add('The archive rows were manually checked on ' + $archiveCheckedAt + ' against the linked upstream release pages because their configured sources are archives or do not expose suitable release tags. Other archive-only dependencies and commercial SDKs still require manual verification. A newer tag is a review candidate, not automatic approval to change an ABI or supported compatibility line.')
 $lines | Set-Content -LiteralPath $OutputMarkdown -Encoding UTF8
 
 Write-Host "Wrote $OutputJson"

@@ -87,9 +87,9 @@ or newer. Use `ms-csharp-test` to check MapScript object lifetimes.
 stable and release builds. At the time of this file:
 
 - MapServer stable branch: `branch-8-6`
-- MapServer release tag: `rel-8-6-6`
+- MapServer release tag: `rel-8-6-7`
 - GDAL stable branch: `release/3.13`
-- GDAL release tag: `v3.13.3`
+- GDAL release tag: `v3.13.4`
 - MapCache stable branch: `branch-1-16`
 - MapCache release tag: `rel-1-16-0`
 
@@ -112,18 +112,18 @@ package names:
   - `MAPCACHE_BRANCH=rel-<mapcache_major>-<mapcache_minor>-<mapcache_rel>`
   - package version includes the GDAL and MapServer release numbers.
 
-The accepted third-party pin snapshot (audited 2026-10-24) is summarized
+The accepted third-party pin snapshot (audited 2026-12-31) is summarized
 below. `config.opt` remains authoritative; update this summary and rerun the pin
 audit whenever those values change.
 
 | Group | Pins |
 |---|---|
-| Build helpers | SWIG 4.0.2; CMake 4.4.4; Ninja 1.13.2; WinFlexBison 2.5.25; pkg-config-lite 0.28-1; Python 3.10 |
-| Compression, TLS, HTTP | zlib 1.3.2; OpenSSL 3.6.5; curl 8.23.0; libpng 1.6.59; IJG JPEG 10; libtiff 4.7.2; Zstandard 1.5.7; WebP 1.6.0 |
-| Spatial and database | GEOS 3.14.1; PostgreSQL 18.6; PROJ 9.9.0; PROJ-data 1.25.0; SQLite 3.54.1; SpatiaLite 5.1.0; FreeXL 2.0.0; librttopo 1.1.0; OGDI 4.1.1 |
-| Text, XML, rendering | FreeType 2.15.0; HarfBuzz 12.3.0; FriBidi 1.0.17; libiconv 1.19; libxml2 2.15.4; Expat 2.9.0; Xerces-C 3.3.0; Pixman 0.46.4; Cairo 1.18.4; Fontconfig 2.16.0; uriparser 1.0.0 |
-| Formats and support | OpenJPEG 2.5.4; protobuf 3.29.5; protobuf-c 1.5.2; HDF4 4.2.16; HDF5 1.14.3; KEA 1.4.14; netCDF 4.8.1; CFITSIO 3.49; libkml 1.3.0; muparser 2.3.5; Poppler 0.89.0; MySQL Cluster 8.1.0 |
-| MapCache/legacy web dependencies | APR 1.7.4; APR-util 1.6.3; PCRE 8.45; HTTP Server 2.4.66; FastCGI 2.4.7; giflib 5.0.5; libsvg/libsvg-cairo 0.5.0 |
+| Build helpers | SWIG 4.0.2; CMake 4.5.2; Ninja 1.13.2; WinFlexBison 2.5.26; pkg-config-lite 0.28-1; Python 3.10 |
+| Compression, TLS, HTTP | zlib 1.4; OpenSSL 3.6.5; curl 8.24.0; libpng 1.6.59; IJG JPEG 10; libtiff 4.7.2; Zstandard 1.6.0; WebP 1.6.0 |
+| Spatial and database | GEOS 3.15.1; PostgreSQL 18.7; PROJ 9.9.1; PROJ-data 1.26.0; SQLite 3.55.0; SpatiaLite 5.1.0; FreeXL 2.0.0; librttopo 1.1.0; OGDI 4.1.1 |
+| Text, XML, rendering | FreeType 2.15.0; HarfBuzz 15.2.0; FriBidi 1.0.18; libiconv 1.19; libxml2 2.15.4; Expat 2.11.0; Xerces-C 3.3.0; Pixman 0.46.4; Cairo 1.18.6; Fontconfig 2.16.0; uriparser 1.0.0 |
+| Formats and support | OpenJPEG 2.5.4; protobuf 3.29.5; protobuf-c 1.5.2; HDF4 4.2.16; HDF5 1.14.6; KEA 1.6.2; netCDF 4.10.1; CFITSIO 3.49; libkml 1.3.0; muparser 2.3.5; Poppler 0.89.0; MySQL Cluster 8.4.13 (x64) / 8.1.0 (x86) |
+| MapCache/legacy web dependencies | APR 1.7.6; APR-util 1.6.6; PCRE 8.45; HTTP Server 2.4.72; FastCGI 2.4.11; giflib 5.0.5; libsvg/libsvg-cairo 0.5.0 |
 
 The `Makefile` then appends the CMake build directory to source directories.
 For example, `gdal` on VS 2022 x64 becomes `gdal-vc17x64`, while
