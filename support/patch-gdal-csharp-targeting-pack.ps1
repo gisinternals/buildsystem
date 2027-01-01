@@ -16,12 +16,23 @@ $replacement = @'
 '@.TrimEnd()
 
 $content = [IO.File]::ReadAllText($cmakeFile)
-if ($content.Contains('_CSHARP_APPLICATION_TARGETING_PACKS')) {
-    exit 0
-}
-if (-not $content.Contains($needle)) {
-    throw "Expected GDAL C# SDK check was not found in $cmakeFile"
+$patched = $content
+if (!$content.Contains('_CSHARP_APPLICATION_TARGETING_PACKS')) {
+    if (!$content.Contains($needle)) {
+        throw "Expected GDAL C# SDK check was not found in $cmakeFile"
+    }
+    $patched = $content.Replace($needle, $replacement)
 }
 
-$content = $content.Replace($needle, $replacement)
-[IO.File]::WriteAllText($cmakeFile, $content, [Text.UTF8Encoding]::new($false))
+# Keep GDAL's local package source and cache private to each compiler build.
+# The upstream helper otherwise modifies the user's NuGet sources.
+$register = 'dotnet_register_local_repository("local" ${_DN_REPO_PATH})'
+$localFeed = @'
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/NuGet.Config"
+    "<configuration><packageSources><add key=\"local\" value=\".\" /></packageSources></configuration>")
+  set(NUGET_CACHE_PATH "${CMAKE_BINARY_DIR}/nuget-packages")
+'@
+$patched = $patched.Replace($register, $localFeed.TrimEnd())
+if ($patched -cne $content) {
+    [IO.File]::WriteAllText($cmakeFile, $patched, [Text.UTF8Encoding]::new($false))
+}

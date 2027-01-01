@@ -3199,6 +3199,7 @@ $(GDAL_LIB): $(CMAKE_TOOL_PREREQ) $(GDAL_DEPS) $(SWIG_INSTALL)
     if not exist $(GDAL_DIR) git clone -b $(GDAL_BRANCH) $(GDAL_SRC) $(GDAL_DIR)
     cd $(GDAL_DIR)
     -cd gdal
+    SET NUGET_PACKAGES=$(BASE_DIR)\$(GDAL_DIR)\$(CMAKE_BUILDDIR)\nuget-packages
     powershell -NoProfile -ExecutionPolicy Bypass -File "$(BASE_DIR)\support\patch-gdal-csharp-targeting-pack.ps1" -SourceDir "$(BASE_DIR)\$(GDAL_DIR)"
 !IF "$(MESON_BACKEND)" == "vs2017"
     powershell -NoProfile -ExecutionPolicy Bypass -File "$(BASE_DIR)\support\patch-gdal-vc15.ps1" -SourceDir "$(BASE_DIR)\$(GDAL_DIR)"
@@ -5080,6 +5081,7 @@ gdal-csharp-test-cmake:
     SET PROJ_LIB=$(OUTPUT_DIR)\bin\proj9\share
 	cd $(BASE_DIR)\$(GDAL_DIR)
 	cd $(CMAKE_BUILDDIR)
+    SET NUGET_PACKAGES=$(BASE_DIR)\$(GDAL_DIR)\$(CMAKE_BUILDDIR)\nuget-packages
     rem GDAL snapshots PATH in CTestTestfile.cmake at configure time.
     $(CMAKE_EXE) -S .. -B .
     ctest -V -C Release -R "^csharp.*"
