@@ -153,6 +153,11 @@ if /I "%TOOLSET%"=="vc17" if not defined VCVARS set "VCVARS=C:\Program Files\Mic
 if /I "%TOOLSET%"=="vc17x64" set "VCVARS=%VCVARS_VC17X64%"
 if /I "%TOOLSET%"=="vc17x64" if not defined VCVARS set "VCVARS=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
 if /I "%TOOLSET%"=="vc17x64" set "ARCH_FLAG=WIN64=YES"
+if /I "%TOOLSET%"=="vc18" set "VCVARS=%VCVARS_VC18%"
+if /I "%TOOLSET%"=="vc18" if not defined VCVARS set "VCVARS=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars32.bat"
+if /I "%TOOLSET%"=="vc18x64" set "VCVARS=%VCVARS_VC18X64%"
+if /I "%TOOLSET%"=="vc18x64" if not defined VCVARS set "VCVARS=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat"
+if /I "%TOOLSET%"=="vc18x64" set "ARCH_FLAG=WIN64=YES"
 if not defined VCVARS (
     echo ERROR: Unknown nmake toolset "%TOOLSET%".
     echo ERROR unknown toolset %TOOLSET%>>"%GIS_BUILD_SUMMARY%"
@@ -211,7 +216,7 @@ exit /b 0
 echo Usage:
 echo   build.bat [all^|x86^|x64^|vs2019^|vs2022^|vc16^|vc16x64^|vc17^|vc17x64] [dev^|stable^|rel^|osgeo4w^|mapmanager]
 echo   build.bat vc17x64 nuget
-echo   build.bat nmake ^<vc15^|vc15x64^|vc16^|vc16x64^|vc17^|vc17x64^> ^<target^> [NAME=VALUE ...]
+echo   build.bat nmake ^<vc15^|vc15x64^|vc16^|vc16x64^|vc17^|vc17x64^|vc18^|vc18x64^> ^<target^> [NAME=VALUE ...]
 echo.
 echo With no arguments, all four scheduled compiler scripts run in makevc.bat order.
 echo The wrapper adds local logs under doc\build-logs; existing dashboard logs remain active.

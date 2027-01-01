@@ -40,6 +40,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "60010B67-BE2A-4DAB-A6F3-DC36FD1030AE" ?>
     <?define ProductName = "GDAL $(var.VersionTag) (MSVC 2022 Win64)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "9A4BF533-7CF8-462A-B2B1-02BBA524ED65" ?>
+    <?define ProductName = "GDAL $(var.VersionTag) (MSVC 2026 Win64)" ?>
     <?endif?>
     <?endif?>
     <?ifdef ogr_OCI?>
@@ -79,6 +82,9 @@
     <?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "86D882AB-A942-41EC-9D2A-1A44AEFD324F" ?>
     <?define ProductName = "GDAL Oracle Extension $(var.VersionTag) (MSVC 2022 Win64)" ?>
+    <?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "E59078CE-3C74-4E5D-9975-337DDD9AEC20" ?>
+    <?define ProductName = "GDAL Oracle Extension $(var.VersionTag) (MSVC 2026 Win64)" ?>
 	<?endif?>
     <?endif?>
     <?ifdef gdal_MrSID?>
@@ -118,6 +124,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "78D339DB-1AF8-41FA-BAE4-2F80F0E32505" ?>
     <?define ProductName = "GDAL MrSID Extension $(var.VersionTag) (MSVC 2022 Win64)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "2FAACF7D-CBF7-4CC1-A480-EB19D1EE25A6" ?>
+    <?define ProductName = "GDAL MrSID Extension $(var.VersionTag) (MSVC 2026 Win64)" ?>
     <?endif?>
     <?endif?>
     <?ifdef ogr_FileGDB?>
@@ -157,6 +166,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "6161DDCC-6326-4E09-82B4-213D76EDA562" ?>
     <?define ProductName = "GDAL FileGDB Extension $(var.VersionTag) (MSVC 2022 Win64)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "6570625F-8207-4F21-B302-2408DF406BDA" ?>
+    <?define ProductName = "GDAL FileGDB Extension $(var.VersionTag) (MSVC 2026 Win64)" ?>
     <?endif?>
     <?endif?>
     <?ifdef gdal_ECW_JP2ECW?>
@@ -196,6 +208,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "05EBD5DB-940E-4CA4-BCE4-CC2BB611D00A" ?>
     <?define ProductName = "GDAL ECW Extension $(var.VersionTag) ECWSDK$(var.ECWSDKVersion) (MSVC 2022 Win64)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "F4559FDB-524C-404E-B20D-2A5BC2119955" ?>
+    <?define ProductName = "GDAL ECW Extension $(var.VersionTag) ECWSDK$(var.ECWSDKVersion) (MSVC 2026 Win64)" ?>
     <?endif?>
     <?endif?>
     <?else?>
@@ -240,6 +255,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "1EDCB445-9BFC-4548-9ECC-A78142851862" ?>
     <?define ProductName = "GDAL $(var.VersionTag) (MSVC 2022)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "FBF10056-28A7-4F78-AB21-E6CA5C2EEF2E" ?>
+    <?define ProductName = "GDAL $(var.VersionTag) (MSVC 2026)" ?>
     <?endif?>
     <?endif?>
     <?ifdef ogr_OCI?>
@@ -282,6 +300,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "AFA40137-9C08-423C-86A8-3CC2BA55AFB9" ?>
     <?define ProductName = "GDAL Oracle Extension $(var.VersionTag) (MSVC 2022)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "9508EEB2-461D-4277-9277-F24DDC2B54AF" ?>
+    <?define ProductName = "GDAL Oracle Extension $(var.VersionTag) (MSVC 2026)" ?>
     <?endif?>
     <?endif?>
     <?ifdef gdal_MrSID?>
@@ -324,6 +345,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "98E0A116-2D22-4844-88DC-620E877A971F" ?>
     <?define ProductName = "GDAL MrSID Extension $(var.VersionTag) (MSVC 2022)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "97D1EB1C-6D7C-4641-A9A4-EB8869144838" ?>
+    <?define ProductName = "GDAL MrSID Extension $(var.VersionTag) (MSVC 2026)" ?>
     <?endif?>
     <?endif?>
     <?ifdef ogr_FileGDB?>
@@ -366,6 +390,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "6E4F5DD6-CD78-476F-9F76-18926E734B31" ?>
     <?define ProductName = "GDAL FileGDB Extension $(var.VersionTag) (MSVC 2022)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "C03021B4-AE58-475E-AFFE-95F9626BC606" ?>
+    <?define ProductName = "GDAL FileGDB Extension $(var.VersionTag) (MSVC 2026)" ?>
     <?endif?>
     <?endif?>
     <?ifdef gdal_ECW_JP2ECW?>
@@ -408,6 +435,9 @@
 	<?elseif $(var.Compiler) = 1944?>
     <?define UpgradeCode = "C81066B2-C01E-4B01-8896-C65328C71113" ?>
     <?define ProductName = "GDAL ECW Extension $(var.VersionTag) ECWSDK$(var.ECWSDKVersion) (MSVC 2022)" ?>
+	<?elseif $(var.Compiler) = 1952?>
+    <?define UpgradeCode = "FC66E76B-9D73-4A76-AB8C-DBD090340F6D" ?>
+    <?define ProductName = "GDAL ECW Extension $(var.VersionTag) ECWSDK$(var.ECWSDKVersion) (MSVC 2026)" ?>
     <?endif?>
     <?endif?>
     <?endif?>
@@ -1466,6 +1496,22 @@
             <Merge Id="VCRedist" SourceFile="$(var.BaseDir)\Microsoft_VC143_CRT_x86.msm" DiskId="1" Language="0"/>
         </DirectoryRef>
         <Feature Id="VCRedist" Title="Visual C++ 17.0 Runtime" AllowAdvertise="no" Display="hidden" Level="1">
+            <MergeRef Id="VCRedist"/>
+        </Feature>
+		<?endif?>
+        <?elseif $(var.Compiler) = 1952?>
+		<?if $(sys.BUILDARCH) = x64?>
+		<DirectoryRef Id="TARGETDIR">
+            <Merge Id="VCRedist" SourceFile="$(var.BaseDir)\Microsoft_VC145_CRT_x64.msm" DiskId="1" Language="0"/>
+        </DirectoryRef>
+        <Feature Id="VCRedist" Title="Visual C++ 18.0 Runtime" AllowAdvertise="no" Display="hidden" Level="1">
+            <MergeRef Id="VCRedist"/>
+        </Feature>
+        <?else?>
+        <DirectoryRef Id="TARGETDIR">
+            <Merge Id="VCRedist" SourceFile="$(var.BaseDir)\Microsoft_VC145_CRT_x86.msm" DiskId="1" Language="0"/>
+        </DirectoryRef>
+        <Feature Id="VCRedist" Title="Visual C++ 18.0 Runtime" AllowAdvertise="no" Display="hidden" Level="1">
             <MergeRef Id="VCRedist"/>
         </Feature>
 		<?endif?>

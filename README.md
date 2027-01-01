@@ -70,6 +70,11 @@ Older scripts such as `makevc7.bat` through `makevc15x64.bat` are retained for
 previous compiler generations. The current aggregate runner uses only VS 2019
 and VS 2022.
 
+For a local VS 2026 build, use `build.bat nmake vc18x64 dependencies ENABLE_DEPENDENCIES 1`.
+The x86 selector is `vc18`. Set `VCVARS_VC18X64` or `VCVARS_VC18` to override the
+Community installation path. Use separate `SRC_DIR` roots for concurrent builds
+because OpenSSL and several other dependencies build in their source trees.
+
 Use `build.bat nmake vc15x64` or `build.bat nmake vc15` for VS 2017.
 Override `VCVARS_VC15X64` and `VCVARS_VC15` if the Community edition is
 installed elsewhere. The v141 builds use protobuf 3.21.12 in a separate

@@ -492,6 +492,16 @@ CMAKE_BUILDDIR = vc18x64
 CMAKE_GENERATOR = "Visual Studio 18 2026" -A Win32
 CMAKE_BUILDDIR = vc18
 !ENDIF
+!ELSEIF "$(_NMAKE_VER)" == "14.52.37032.0"
+MSVC_VER = 1952
+MESON_BACKEND = vs2026
+!IFDEF WIN64
+CMAKE_GENERATOR = "Visual Studio 18 2026" -A x64
+CMAKE_BUILDDIR = vc18x64
+!ELSE
+CMAKE_GENERATOR = "Visual Studio 18 2026" -A Win32
+CMAKE_BUILDDIR = vc18
+!ENDIF
 !ELSE
 !ERROR This compiler version $(_NMAKE_VER) is not supported or must be enumerated in the makefile
 !ENDIF
@@ -1721,14 +1731,14 @@ $(MSVCRT_DLL): $(OUTPUT_DIR)
 !IFDEF WIN64
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
-	if exist "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vccorlib140.dll xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vccorlib140.dll" $(OUTPUT_DIR)\bin
+	if exist "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vccorlib140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vccorlib140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x64.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x64.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
-	if exist "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vccorlib140.dll xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vccorlib140.dll" $(OUTPUT_DIR)\bin
+	if exist "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vccorlib140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vccorlib140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x86.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x86.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x86 > $(MSVCRT_DLL)
