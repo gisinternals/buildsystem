@@ -5348,7 +5348,8 @@ ms-autotest:
     SET GDAL_DRIVER_PATH=$(OUTPUT_DIR)\bin\gdal\plugins;$(OUTPUT_DIR)\bin\gdal\plugins-external
     SET PYTHONPATH=$(OUTPUT_DIR)\bin\ms\python
     cd $(MAPSERVER_DIR)\msautotest
-    $(PYTHON_BASE)\$(PYTHON_DIR)\Scripts\pytest.exe api/ misc/ query/ renderers/ config/ gdal/ sld/ wxs/  -vvs
+    "$(PYTHON_BASE)\$(PYTHON_DIR)\python.exe" "$(BASE_DIR)\support\patch-mapserver-autotest.py"
+    "$(PYTHON_BASE)\$(PYTHON_DIR)\python.exe" -m pytest api/ misc/ query/ renderers/ config/ gdal/ sld/ wxs/  -vvs
     cd $(BASE_DIR)
     
 ms-python-bdist: $(MAPSERVER_LIB)
