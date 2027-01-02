@@ -17,7 +17,10 @@ $replacement = @'
 
 $content = [IO.File]::ReadAllText($cmakeFile)
 $patched = $content
-if (!$content.Contains('_CSHARP_APPLICATION_TARGETING_PACKS')) {
+# Newer GDAL checks compatible runtimes instead of requiring an exact SDK.
+$usesRuntimeCheck = $content.Contains('foreach(RT IN LISTS DOTNET_RUNTIMES)') -and
+    $content.Contains('if(RT VERSION_GREATER_EQUAL _CSHARP_APPLICATION_TFM_NUMBER)')
+if (!$usesRuntimeCheck -and !$content.Contains('_CSHARP_APPLICATION_TARGETING_PACKS')) {
     if (!$content.Contains($needle)) {
         throw "Expected GDAL C# SDK check was not found in $cmakeFile"
     }
