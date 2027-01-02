@@ -5531,8 +5531,7 @@ mapmanager-installer:
 
 
 gdal-nuget:
-    if not exist "$(BASE_DIR)\release-$(NUGET_COMPILER_VER)\bin\gdal.dll" (echo Missing x86 GDAL SDK for $(NUGET_COMPILER_VER) && exit /b 1)
-    if not exist "$(BASE_DIR)\release-$(NUGET_COMPILER_VER)-x64\bin\gdal.dll" (echo Missing x64 GDAL SDK for $(NUGET_COMPILER_VER) && exit /b 1)
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$(BASE_DIR)\support\check-gdal-nuget-version.ps1" -Compiler "$(NUGET_COMPILER_VER)" -Version "$(GDAL_RELEASE_VER)"
     set PATH=$(BASE_DIR)\nuget;$(PATH)
     cd nuget
     nuget pack GDAL.nuspec -version $(GDAL_RELEASE_VER) -Properties $(NUGET_PROPERTIES)

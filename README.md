@@ -319,8 +319,10 @@ Limit the space-separated lists to the interpreters installed on the build host.
 Place the NuGet CLI in `nuget\nuget.exe` or on PATH.
 NuGet manifests use output-directory properties instead of fixed paths.
 `NUGET_COMPILER_VER` defaults to `1944` (VS 2022). Build the matching x86 and
-x64 release SDKs before packaging. The VS 2022 x64 `rel` script invokes
-`makenuget.bat` after release packaging. For a local unsigned check with the
+x64 release SDKs before packaging. Run `build.bat vc17 rel` before
+`build.bat vc17x64 rel`. The x64 script calls `makenuget.bat` after successful
+release packaging and before MapManager. Packaging checks both `gdal.dll`
+versions against the requested GDAL release. For a local unsigned check with the
 GDAL version from `setversions.bat`, run in cmd.exe:
 
 ```bat
