@@ -1734,6 +1734,7 @@ $(MSVCRT_DLL): $(OUTPUT_DIR)
 !IFDEF WIN64
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x64\Microsoft.VC145.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vccorlib140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\vccorlib140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC145.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x64.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x64.msm" $(BASE_DIR)
@@ -1741,6 +1742,7 @@ $(MSVCRT_DLL): $(OUTPUT_DIR)
 !ELSE
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x86\Microsoft.VC145.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vccorlib140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\vccorlib140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC145.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x86.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC145_CRT_x86.msm" $(BASE_DIR)
@@ -1750,12 +1752,14 @@ $(MSVCRT_DLL): $(OUTPUT_DIR)
 !IFDEF WIN64
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC143.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC143.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x64\Microsoft.VC143.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC143.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x64\Microsoft.VC143.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC143.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC143_CRT_x64.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC143_CRT_x64.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC143.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC143.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x86\Microsoft.VC143.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC143.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x86\Microsoft.VC143.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC143.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC143_CRT_x86.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC143_CRT_x86.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x86 > $(MSVCRT_DLL)
@@ -1764,12 +1768,14 @@ $(MSVCRT_DLL): $(OUTPUT_DIR)
 !IFDEF WIN64
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC142.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC142.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x64\Microsoft.VC142.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC142.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x64\Microsoft.VC142.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC142.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC142_CRT_x64.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC142_CRT_x64.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC142.CRT\vcruntime140*.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC142.CRT\msvcp140*.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x86\Microsoft.VC142.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC142.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x86\Microsoft.VC142.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC142.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC142_CRT_x86.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC142_CRT_x86.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x86 > $(MSVCRT_DLL)
@@ -1778,12 +1784,14 @@ $(MSVCRT_DLL): $(OUTPUT_DIR)
 !IFDEF WIN64
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC141.CRT\vcruntime140.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC141.CRT\msvcp140.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x64\Microsoft.VC141.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC141.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x64\Microsoft.VC141.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x64\Microsoft.VC141.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC141_CRT_x64.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC141_CRT_x64.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC141.CRT\vcruntime140.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC141.CRT\msvcp140.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCToolsRedistDir%x86\Microsoft.VC141.OpenMP\vcomp140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC141.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if exist "%VCToolsRedistDir%x86\Microsoft.VC141.CRT\concrt140.dll" xcopy /Y "%VCToolsRedistDir%x86\Microsoft.VC141.CRT\concrt140.dll" $(OUTPUT_DIR)\bin
 	if exist "%VCToolsRedistDir%MergeModules\Microsoft_VC141_CRT_x86.msm" xcopy /Y "%VCToolsRedistDir%MergeModules\Microsoft_VC141_CRT_x86.msm" $(BASE_DIR)
     if not exist $(MSVCRT_DLL) echo msvcr140-x86 > $(MSVCRT_DLL)
@@ -1792,50 +1800,60 @@ $(MSVCRT_DLL): $(OUTPUT_DIR)
 !IFDEF WIN64
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC140.CRT\vcruntime140.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC140.CRT\msvcp140.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x64\Microsoft.VC140.OpenMP\vcomp140.dll" xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC140.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr140-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC140.CRT\vcruntime140.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC140.CRT\msvcp140.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x86\Microsoft.VC140.OpenMP\vcomp140.dll" xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC140.OpenMP\vcomp140.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr140-x86 > $(MSVCRT_DLL)
 !ENDIF
 !ELSEIF $(MSVC_VER) == 1800
 !IFDEF WIN64
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC120.CRT\msvcr120.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC120.CRT\msvcp120.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x64\Microsoft.VC120.OpenMP\vcomp120.dll" xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC120.OpenMP\vcomp120.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr120-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC120.CRT\msvcr120.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC120.CRT\msvcp120.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x86\Microsoft.VC120.OpenMP\vcomp120.dll" xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC120.OpenMP\vcomp120.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr120-x86> $(MSVCRT_DLL)
 !ENDIF
 !ELSEIF $(MSVC_VER) == 1700
 !IFDEF WIN64
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC110.CRT\msvcr110.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC110.CRT\msvcp110.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x64\Microsoft.VC110.OpenMP\vcomp110.dll" xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC110.OpenMP\vcomp110.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr110-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC110.CRT\msvcr110.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC110.CRT\msvcp110.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x86\Microsoft.VC110.OpenMP\vcomp110.dll" xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC110.OpenMP\vcomp110.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr110-x86 > $(MSVCRT_DLL)
 !ENDIF
 !ELSEIF $(MSVC_VER) == 1600
 !IFDEF WIN64
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC100.CRT\msvcr100.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC100.CRT\msvcp100.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x64\Microsoft.VC100.OpenMP\vcomp100.dll" xcopy /Y "%VCInstallDir%redist\x64\Microsoft.VC100.OpenMP\vcomp100.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr100-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC100.CRT\msvcr100.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC100.CRT\msvcp100.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%redist\x86\Microsoft.VC100.OpenMP\vcomp100.dll" xcopy /Y "%VCInstallDir%redist\x86\Microsoft.VC100.OpenMP\vcomp100.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr100-x86 > $(MSVCRT_DLL)
 !ENDIF
 !ELSEIF $(MSVC_VER) == 1500
 !IFDEF WIN64
     xcopy /Y "%VCInstallDir%\redist\amd64\Microsoft.VC90.CRT\msvcr90.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%\redist\amd64\Microsoft.VC90.CRT\msvcp90.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%\redist\amd64\Microsoft.VC90.OpenMP\vcomp90.dll" xcopy /Y "%VCInstallDir%\redist\amd64\Microsoft.VC90.OpenMP\vcomp90.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr90-x64 > $(MSVCRT_DLL)
 !ELSE
     xcopy /Y "%VCInstallDir%\redist\x86\Microsoft.VC90.CRT\msvcr90.dll" $(OUTPUT_DIR)\bin
     xcopy /Y "%VCInstallDir%\redist\x86\Microsoft.VC90.CRT\msvcp90.dll" $(OUTPUT_DIR)\bin
+    if exist "%VCInstallDir%\redist\x86\Microsoft.VC90.OpenMP\vcomp90.dll" xcopy /Y "%VCInstallDir%\redist\x86\Microsoft.VC90.OpenMP\vcomp90.dll" $(OUTPUT_DIR)\bin
     if not exist $(MSVCRT_DLL) echo msvcr90-x86 > $(MSVCRT_DLL)
 !ENDIF
 !ELSEIF $(MSVC_VER) == 1310
