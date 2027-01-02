@@ -1848,6 +1848,7 @@ $(ZLIB_LIB): $(CMAKE_TOOL_PREREQ) $(MSVCRT_DLL)
 !IFDEF ZLIB_ENABLED
     if not exist $(ZLIB_DIR) git clone -b $(ZLIB_BRANCH) $(ZLIB_SRC) $(ZLIB_DIR)
     cd $(BASE_DIR)\$(ZLIB_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(ZLIB_BRANCH)"
     git reset --hard HEAD
     git checkout $(ZLIB_BRANCH)
     powershell -Command "(Get-Content CMakeLists.txt) -replace 'OUTPUT_NAME (lib)?z\)', 'OUTPUT_NAME zlib)' -replace 'ARCHIVE_OUTPUT_NAME (lib)?z\$$\{zlib_static_suffix\}', 'ARCHIVE_OUTPUT_NAME zlibstatic' | Set-Content -Encoding ASCII CMakeLists.txt"
@@ -1878,6 +1879,7 @@ $(OPENSSL_LIB): $(MSVCRT_DLL) $(ZLIB_LIB)
 !IFDEF OPENSSL_ENABLED
     if not exist $(OPENSSL_DIR) git clone -b $(OPENSSL_BRANCH) $(OPENSSL_SRC) $(OPENSSL_DIR)
     cd $(BASE_DIR)\$(OPENSSL_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(OPENSSL_BRANCH)"
     git reset --hard HEAD
     git checkout $(OPENSSL_BRANCH)
 	if exist $(BASE_DIR)\$(OPENSSL_DIR)\install rd /Q /S $(BASE_DIR)\$(OPENSSL_DIR)\install
@@ -2030,6 +2032,7 @@ $(FREETYPE_1): $(MSVCRT_DLL) $(ZLIB_LIB) $(LIBPNG_LIB)
 !IFDEF FREETYPE_ENABLED
     if not exist $(FREETYPE_DIR) git clone -b $(FREETYPE_BRANCH) $(FREETYPE_SRC) $(FREETYPE_DIR)
     cd $(FREETYPE_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(FREETYPE_BRANCH)"
     git reset --hard HEAD
     git checkout $(FREETYPE_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2050,6 +2053,7 @@ $(FREETYPE_1): $(MSVCRT_DLL) $(ZLIB_LIB) $(LIBPNG_LIB)
 $(FREETYPE_2): $(FREETYPE_1) $(HARFBUZZ_LIB) $(MSVCRT_DLL) $(ZLIB_LIB) $(LIBPNG_LIB)
 !IFDEF FREETYPE_ENABLED
     cd $(BASE_DIR)\$(FREETYPE_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(FREETYPE_BRANCH)"
     git reset --hard HEAD
     git checkout $(FREETYPE_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2073,6 +2077,7 @@ $(HARFBUZZ_LIB): $(MSVCRT_DLL) $(FREETYPE_1) $(LIBPNG_LIB) $(ZLIB_LIB)
 !IFDEF HARFBUZZ_ENABLED
     if not exist $(HARFBUZZ_DIR) git clone -b $(HARFBUZZ_BRANCH) $(HARFBUZZ_SRC) $(HARFBUZZ_DIR)
     cd $(BASE_DIR)\$(HARFBUZZ_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(HARFBUZZ_BRANCH)"
     git reset --hard HEAD
     git checkout $(HARFBUZZ_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2096,6 +2101,7 @@ $(POPPLER_LIB): $(MSVCRT_DLL) $(LIBTIFF_LIB) $(ZLIB_LIB) $(CAIRO_LIB) $(FREETYPE
     SET PATH=$(OUTPUT_DIR)\bin;$(BASE_DIR)\support;$(CMAKE_DIR)\bin;$(PATH)
     if not exist $(POPPLER_DIR) git clone -b $(POPPLER_BRANCH) $(POPPLER_SRC) $(POPPLER_DIR)
     cd $(BASE_DIR)\$(POPPLER_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(POPPLER_BRANCH)"
     git reset --hard HEAD
     git checkout $(POPPLER_BRANCH)
     powershell -Command "(gc CMakeLists.txt) -replace 'macro_ensure_version', '#macro_ensure_version' | Out-File -encoding ASCII CMakeLists.txt"
@@ -2133,6 +2139,7 @@ $(LIBTIFF_LIB): $(MSVCRT_DLL) $(ZLIB_LIB) $(JPEG_LIB) $(ZSTD_LIB) $(LIBWEBP_LIB)
 !IFDEF LIBTIFF_ENABLED
     if not exist $(LIBTIFF_DIR) git clone -b $(LIBTIFF_BRANCH) $(LIBTIFF_SRC) $(LIBTIFF_DIR)
     cd $(BASE_DIR)\$(LIBTIFF_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(LIBTIFF_BRANCH)"
     git reset --hard HEAD
     git checkout $(LIBTIFF_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2156,6 +2163,7 @@ $(LIBGEOTIFF_LIB): $(MSVCRT_DLL) $(LIBTIFF_LIB) $(PROJ9_LIB)
 !IFDEF LIBTIFF_ENABLED
     if not exist $(LIBGEOTIFF_DIR) git clone -b $(LIBGEOTIFF_BRANCH) $(LIBGEOTIFF_SRC) $(LIBGEOTIFF_DIR)
     cd $(BASE_DIR)\$(LIBGEOTIFF_DIR)\libgeotiff
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(LIBGEOTIFF_BRANCH)"
     git reset --hard HEAD
     git checkout $(LIBGEOTIFF_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2181,6 +2189,7 @@ $(OPENJPEG_LIB): $(MSVCRT_DLL) $(LIBTIFF_LIB) $(ZLIB_LIB)
 !IFDEF OPENJPEG_ENABLED
     if not exist $(OPENJPEG_DIR) git clone -b $(OPENJPEG_BRANCH) $(OPENJPEG_SRC) $(OPENJPEG_DIR)
     cd $(BASE_DIR)\$(OPENJPEG_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(OPENJPEG_BRANCH)"
     git reset --hard HEAD
     git checkout $(OPENJPEG_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2206,6 +2215,7 @@ $(URIPARSER_LIB): $(MSVCRT_DLL)
 !IFDEF URIPARSER_ENABLED
     if not exist $(URIPARSER_DIR) git clone -b $(URIPARSER_BRANCH) $(URIPARSER_SRC) $(URIPARSER_DIR)
     cd $(BASE_DIR)\$(URIPARSER_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(URIPARSER_BRANCH)"
     git reset --hard HEAD
     git checkout $(URIPARSER_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2276,6 +2286,7 @@ $(GEOS_LIB): $(MSVCRT_DLL)
 !IFDEF GEOS_ENABLED
     if not exist $(GEOS_DIR) git clone -b $(GEOS_BRANCH) $(GEOS_SRC) $(GEOS_DIR)
     cd $(BASE_DIR)\$(GEOS_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(GEOS_BRANCH)"
     git reset --hard HEAD
     git checkout $(GEOS_BRANCH)
 !IF "$(MESON_BACKEND)" == "vs2017"
@@ -2306,6 +2317,7 @@ $(LIBEXPAT_LIB): $(CMAKE_TOOL_PREREQ)
 !IFDEF LIBEXPAT_ENABLED
     if not exist $(LIBEXPAT_DIR) git clone -b $(LIBEXPAT_BRANCH) $(LIBEXPAT_SRC) $(LIBEXPAT_DIR)
     cd $(LIBEXPAT_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(LIBEXPAT_BRANCH)"
     git reset --hard HEAD
     git checkout $(LIBEXPAT_BRANCH)
     cd expat
@@ -2332,6 +2344,7 @@ $(XERCES_LIB):
 !IFDEF XERCES_ENABLED
     if not exist $(XERCES_DIR) git clone -b $(XERCES_BRANCH) $(XERCES_SRC) $(XERCES_DIR)
     cd $(XERCES_DIR)
+	call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(XERCES_BRANCH)"
 	git reset --hard HEAD
     git checkout $(XERCES_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2362,6 +2375,7 @@ $(PROTOBUF_LIB): $(ZLIB_LIB)
     if not exist $(PROTOBUF_DIR) git clone -b $(PROTOBUF_BRANCH) $(PROTOBUF_SRC) $(PROTOBUF_DIR)
     cd $(PROTOBUF_DIR)
     git diff --quiet HEAD -- || exit /b 1
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PROTOBUF_BRANCH)"
     git diff --quiet HEAD $(PROTOBUF_BRANCH) -- || git checkout $(PROTOBUF_BRANCH)
 !IF "$(MESON_BACKEND)" != "vs2017"
 	if not exist $(PROTOBUF_DIR)\third_party\abseil-cpp\CMakeLists.txt git submodule update --init
@@ -2395,6 +2409,7 @@ $(PROTOBUF_C_LIB): $(PROTOBUF_LIB)
 !IFDEF PROTOBUF_C_ENABLED
     if not exist $(PROTOBUF_C_DIR) git clone -b $(PROTOBUF_C_BRANCH) $(PROTOBUF_C_SRC) $(PROTOBUF_C_DIR)
     cd $(PROTOBUF_C_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PROTOBUF_C_BRANCH)"
     git reset --hard HEAD
     git checkout $(PROTOBUF_C_BRANCH)
     cd build-cmake
@@ -2423,6 +2438,7 @@ $(FRIBIDI_LIB): $(NINJA_TOOL_PREREQ)
 !IFDEF FRIBIDI_ENABLED
     if not exist $(FRIBIDI_DIR) git clone -b $(FRIBIDI_BRANCH) $(FRIBIDI_SRC) $(FRIBIDI_DIR)
     cd $(FRIBIDI_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(FRIBIDI_BRANCH)"
     git reset --hard HEAD
     git checkout $(FRIBIDI_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2445,6 +2461,7 @@ $(PROJ4_LIB): $(MSVCRT_DLL)
 !IFDEF PROJ4_ENABLED
     if not exist $(PROJ4_DIR) git clone -b $(PROJ4_BRANCH) $(PROJ_SRC) $(PROJ4_DIR)
     cd $(PROJ4_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PROJ4_BRANCH)"
     git reset --hard HEAD
     git checkout $(PROJ4_BRANCH)
     xcopy /Y $(BASE_DIR)\support\proj4\null $(BASE_DIR)\$(PROJ4_DIR)\nad
@@ -2478,6 +2495,7 @@ $(PROJ6_LIB): $(MSVCRT_DLL) $(SQLITE_LIB)
 !IFDEF PROJ6_ENABLED
     if not exist $(PROJ6_DIR) git clone -b $(PROJ6_BRANCH) $(PROJ_SRC) $(PROJ6_DIR)
     cd $(PROJ6_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PROJ6_BRANCH)"
     git reset --hard HEAD
     git checkout $(PROJ6_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2510,6 +2528,7 @@ $(PROJ7_LIB): $(MSVCRT_DLL) $(LIBTIFF_LIB) $(CURL_LIB) $(SQLITE_LIB)
 !IFDEF PROJ7_ENABLED
     if not exist $(PROJ7_DIR) git clone -b $(PROJ7_BRANCH) $(PROJ_SRC) $(PROJ7_DIR)
     cd $(PROJ7_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PROJ7_BRANCH)"
     git reset --hard HEAD
     git checkout $(PROJ7_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2542,6 +2561,7 @@ $(PROJ9_LIB): $(MSVCRT_DLL) $(LIBTIFF_LIB) $(CURL_LIB) $(SQLITE_LIB)
 !IFDEF PROJ9_ENABLED
     if not exist $(PROJ9_DIR) git clone -b $(PROJ9_BRANCH) $(PROJ_SRC) $(PROJ9_DIR)
     cd $(PROJ9_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PROJ9_BRANCH)"
     git reset --hard HEAD
     git checkout $(PROJ9_BRANCH)
 !IF "$(MESON_BACKEND)" == "vs2017"
@@ -2582,6 +2602,7 @@ $(PROJ_DATA):
 !IFDEF PROJ_DATA_ENABLED
     if not exist $(PROJ_DATA_DIR) git clone -b $(PROJ_DATA_BRANCH) $(PROJ_DATA_SRC) $(PROJ_DATA_DIR)
     cd $(PROJ_DATA_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PROJ_DATA_BRANCH)"
     git reset --hard HEAD
     git checkout $(PROJ_DATA_BRANCH)
 !IFNDEF NO_CLEAN
@@ -2818,6 +2839,7 @@ $(LIBXML2_LIB): $(CMAKE_TOOL_PREREQ) $(LIBXML2_PIN_STAMP) $(ZLIB_LIB) $(LIBICONV
 !IFDEF LIBXML2_ENABLED
     if not exist $(LIBXML2_DIR) git clone -b $(LIBXML2_BRANCH) $(LIBXML2_SRC) $(LIBXML2_DIR)
     cd $(LIBXML2_DIR)
+	call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(LIBXML2_BRANCH)"
 	git reset --hard HEAD
     git checkout $(LIBXML2_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4078,6 +4100,7 @@ $(PGSQL_LIB): $(PGSQL_PIN_STAMP) $(OPENSSL_LIB) $(ZLIB_LIB) $(MSVCRT_DLL) $(WINF
 !IFDEF PGSQL_ENABLED
     if not exist $(PGSQL_DIR) git clone -b $(PGSQL_BRANCH) $(PGSQL_SRC) $(PGSQL_DIR)
     cd $(BASE_DIR)\$(PGSQL_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(PGSQL_BRANCH)"
     git reset --hard HEAD
     git checkout $(PGSQL_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4160,6 +4183,7 @@ $(HDF4_LIB): $(ZLIB_LIB) $(SZIP_LIB) $(JPEG_LIB) $(MSVCRT_DLL)
 !IFDEF HDF4_ENABLED
     if not exist $(HDF4_DIR) git clone -b $(HDF4_BRANCH) $(HDF4_SRC) $(HDF4_DIR)
     cd $(BASE_DIR)\$(HDF4_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(HDF4_BRANCH)"
     git reset --hard HEAD
     git checkout $(HDF4_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4191,6 +4215,7 @@ $(HDF5_LIB): $(MSVCRT_DLL) $(SZIP_LIB) $(ZLIB_LIB)
 !IFDEF HDF5_ENABLED
     if not exist $(HDF5_DIR) git clone -b $(HDF5_BRANCH) $(HDF5_SRC) $(HDF5_DIR)
     cd $(BASE_DIR)\$(HDF5_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(HDF5_BRANCH)"
     git reset --hard HEAD
     git checkout $(HDF5_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4217,6 +4242,7 @@ $(KEA_LIB): $(MSVCRT_DLL) $(HDF5_LIB)
 !IFDEF KEA_ENABLED
     if not exist $(KEA_DIR) git clone -b $(KEA_BRANCH) $(KEA_SRC) $(KEA_DIR)
     cd $(BASE_DIR)\$(KEA_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(KEA_BRANCH)"
     git reset --hard HEAD
     git checkout $(KEA_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4242,6 +4268,7 @@ $(NETCDF_LIB): $(MSVCRT_DLL) $(HDF5_LIB) $(CURL_LIB) $(ZLIB_LIB) $(LIBXML2_LIB)
     cd $(BASE_DIR)\$(NETCDF_DIR)
     rem Reuse the pinned source tree without taking a Git index lock on every build.
     git diff --quiet HEAD -- || (echo Local netCDF changes detected && exit /b 1)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(NETCDF_BRANCH)"
     git diff --quiet HEAD $(NETCDF_BRANCH) -- || git checkout $(NETCDF_BRANCH)
     git diff --quiet $(NETCDF_BRANCH) -- || exit /b 1
 !IFNDEF NO_CLEAN
@@ -4277,6 +4304,7 @@ $(LIBWEBP_LIB): $(MSVCRT_DLL) $(ZLIB_LIB) $(LIBPNG_LIB) $(JPEG_LIB) $(GIF_LIB)
 !IFDEF LIBWEBP_ENABLED
     if not exist $(LIBWEBP_DIR) git clone -b $(LIBWEBP_BRANCH) $(LIBWEBP_SRC) $(LIBWEBP_DIR)
     cd $(BASE_DIR)\$(LIBWEBP_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(LIBWEBP_BRANCH)"
     git reset --hard HEAD
     git checkout $(LIBWEBP_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4300,6 +4328,7 @@ $(ZSTD_LIB): $(MSVCRT_DLL)
 !IFDEF LIBWEBP_ENABLED
     if not exist $(ZSTD_DIR) git clone -b $(ZSTD_BRANCH) $(ZSTD_SRC) $(ZSTD_DIR)
     cd $(BASE_DIR)\$(ZSTD_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(ZSTD_BRANCH)"
     git reset --hard HEAD
     git checkout $(ZSTD_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4323,6 +4352,7 @@ $(MUPARSER_LIB): $(MSVCRT_DLL)
 !IFDEF MUPARSER_ENABLED
     if not exist $(MUPARSER_DIR) git clone -b $(MUPARSER_BRANCH) $(MUPARSER_SRC) $(MUPARSER_DIR)
     cd $(BASE_DIR)\$(MUPARSER_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(MUPARSER_BRANCH)"
     git reset --hard HEAD
     git checkout $(MUPARSER_BRANCH)
 !IFNDEF NO_CLEAN
@@ -4345,6 +4375,7 @@ $(FCGI_LIB):
 !IFDEF FCGI_ENABLED
     if not exist $(FCGI_DIR) git clone -b $(FCGI_BRANCH) $(FCGI_SRC) $(FCGI_DIR)
     cd $(FCGI_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(FCGI_BRANCH)"
     git reset --hard HEAD
     git checkout $(FCGI_BRANCH)
     xcopy /Y $(BASE_DIR)\support\fcgi\libfcgi.mak libfcgi
@@ -4375,6 +4406,7 @@ $(GIF_LIB):
 !IFDEF GIF_ENABLED
     if not exist $(GIFLIB_DIR) git clone -b $(GIFLIB_BRANCH) $(GIFLIB_SRC) $(GIFLIB_DIR)
     cd $(GIFLIB_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(GIFLIB_BRANCH)"
     git reset --hard HEAD
     git checkout $(GIFLIB_BRANCH)
     xcopy /Y $(BASE_DIR)\support\fontconfig\unistd.h $(BASE_DIR)\$(GIFLIB_DIR)\lib
@@ -4401,6 +4433,7 @@ $(BOOST_HEADERS):
 !IFDEF BOOST_ENABLED
     if not exist $(BOOST_DIR) git clone -b $(BOOST_BRANCH) $(BOOST_SRC) $(BOOST_DIR)
     cd $(BOOST_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(BOOST_BRANCH)"
     git reset --hard HEAD
     git checkout $(BOOST_BRANCH)
     git submodule update --init --recursive
@@ -4427,6 +4460,7 @@ $(LIBKML_LIBS): $(URIPARSER_LIB) $(LIBEXPAT_LIB) $(ZLIB_LIB) $(BOOST_HEADERS)
 !IFDEF LIBKML_ENABLED
     if not exist $(LIBKML_DIR) git clone -b $(LIBKML_BRANCH) $(LIBKML_SRC) $(LIBKML_DIR)
     cd $(LIBKML_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(LIBKML_BRANCH)"
     git reset --hard HEAD
     git checkout $(LIBKML_BRANCH)
     cd src\kml\base
@@ -4460,6 +4494,7 @@ $(MYSQL_LIB): $(OPENSSL_LIB)
     SET PATH=$(OUTPUT_DIR)\bin;$(PATH)
     if not exist $(MYSQL_DIR) git clone -b $(MYSQL_BRANCH) $(MYSQL_SRC) $(MYSQL_DIR)
     cd $(MYSQL_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(MYSQL_BRANCH)"
     git reset --hard HEAD
     git checkout $(MYSQL_BRANCH)
 !IF "$(MYSQL_BRANCH)" == "mysql-cluster-8.1.0"
@@ -4500,6 +4535,7 @@ $(OGDI_LIB): $(OGDI_PIN_STAMP) $(ZLIB_LIB) $(LIBEXPAT_LIB) $(MSVCRT_DLL)
     if not exist $(CYGWIN_DIR)\bin\bash.exe exit 1
     if not exist $(OGDI_DIR) git clone -b $(OGDI_BRANCH) $(OGDI_SRC) $(OGDI_DIR)
     cd $(OGDI_DIR)
+    call "$(BASE_DIR)\support\ensure-git-ref.bat" "$(OGDI_BRANCH)"
     git reset --hard HEAD
     git checkout $(OGDI_BRANCH)
     
