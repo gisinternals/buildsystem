@@ -10,7 +10,7 @@ call setversions.bat
 if "%1" == "stable" @goto stable
 if "%1" == "rel" @goto rel
 if "%1" == "osgeo4w" @goto osgeo4w
-if "%1" == "mapmanager" @goto mapmanager
+if /I "%~1"=="mapmanager" @goto mapmanager
 if /I "%~1" == "nuget" @goto rel
 
 set logid=%compiler%-dev
@@ -25,7 +25,7 @@ set gdal-tag=%gdal_dev_tag%
 
 cmd /C makepackage-cmake.bat
 
-if "%1" == "dev" @goto exit
+if "%1" == "dev" exit /b %errorlevel%
 
 :stable
 
@@ -40,6 +40,7 @@ set GDAL_BRANCH=release/%gdal_major%.%gdal_minor%
 set gdal-tag=%gdal_stable_tag%
 
 cmd /C makepackage-cmake.bat
+if errorlevel 1 exit /b 1
 
 :dev
 
@@ -54,7 +55,7 @@ nmake %nmakecmd% >C:\Inetpub\wwwroot\sdk\build-output\%compiler%-%id%.txt 2>C:\I
 IF ERRORLEVEL 1 (
 echo ^<span style="background-color:Red;color:Black;font-weight:bold"^>%cmdname% Failed^</span^> >C:\Inetpub\wwwroot\sdk\build-output\status-%logid%.html
 echo ^<span style="background-color:Red;color:Black;font-weight:bold"^>Failed^</span^>^<br/^> >>C:\Inetpub\wwwroot\sdk\build-output\%logid%.html
-@goto exit
+exit /b 1
 ) else (
 echo ^<span style="background-color:Lime;color:Black;font-weight:bold"^>%cmdname% OK^</span^> >C:\Inetpub\wwwroot\sdk\build-output\status-%logid%.html
 echo ^<span style="background-color:Lime;color:Black;font-weight:bold"^>Success^</span^>^<br/^> >>C:\Inetpub\wwwroot\sdk\build-output\%logid%.html
@@ -74,9 +75,8 @@ set logid=%compiler%-mapmanager-stable-dev
 set MAPSERVER_BRANCH=branch-%ms_version%
 set GDAL_BRANCH=release/%gdal_major%.%gdal_minor%
 set MAPMANAGER_BRANCH=mapserver-%ms_version%
-rem cmd /C makemapmanager.bat
-
-@goto exit
+cmd /C makemapmanager.bat
+exit /b %errorlevel%
 
 :rel
 
@@ -88,6 +88,7 @@ set pkg-version=gdal-%gdal_major%-%gdal_minor%-%gdal_rel%-mapserver-%ms_version%
 set MAPSERVER_BRANCH=rel-%ms_version%-%ms_rel%
 set MAPCACHE_BRANCH=rel-%mapcache_major%-%mapcache_minor%-%mapcache_rel%
 set GDAL_BRANCH=v%gdal_major%.%gdal_minor%.%gdal_rel%
+set MAPMANAGER_BRANCH=mapserver-%ms_version%-%ms_rel%
 set gdal-tag=%gdal_stable_tag%
 set gdal-release-ver=%gdal_major%.%gdal_minor%.%gdal_rel%
 
@@ -100,11 +101,8 @@ if errorlevel 1 exit /b 1
 :nuget
 cmd /C makenuget.bat
 if errorlevel 1 exit /b 1
-if /I "%~1" == "nuget" @goto exit
+if /I "%~1" == "nuget" exit /b 0
 
 set logid=%compiler%-mapmanager-ms-%ms_version%
-rem cmd /C makemapmanager.bat
-
-
-:exit
-
+cmd /C makemapmanager.bat
+exit /b %errorlevel%

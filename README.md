@@ -64,7 +64,10 @@ Supported arguments:
 - `stable` skips the development branch build and runs the stable branch build,
   followed by SDK/development packaging.
 - `rel` builds a release tag using the release numbers from `setversions.bat`.
-- `mapmanager` runs the MapManager packaging path where enabled.
+- `mapmanager` builds MapManager and its MSI with VS 2022 (`vc17` and
+  `vc17x64`). Both scripts also build the MSI after stable SDK packaging
+  and in `rel` mode. Stable builds use the MapServer minor branch, while
+  releases use the matching patch branch. The VS 2019 scripts skip MapManager.
 - `nuget` packages existing x86 and x64 SDKs via `makevc17x64.bat`. The
   legacy `vc16x64 nuget` command delegates to this VS 2022 entry point.
 
@@ -527,8 +530,8 @@ nmake package PKG_VERSION=gdal-mapserver INSTALL_DIR=C:\Inetpub\wwwroot\sdk\down
   output directories, for example `src\...` and `release-1944-x64`. The next
   run regenerates them from `config.opt`, the selected branches, and the
   Makefile targets.
-- VS 2019 scripts call `makemapmanager.bat`. MapManager is disabled for VS 2022
-  and VS 2026.
+- VS 2022 uses MSBuild to rebuild MapManager and TileGenerator, then builds
+  the installer project directly with the WiX v3 MSBuild targets.
 
 ## Clean rebuild and recovery
 

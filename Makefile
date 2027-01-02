@@ -5502,7 +5502,15 @@ mapmanager-installer:
 	set SdkDir=$(OUTPUT_DIR)
     cd $(BASE_DIR)\$(MAPMANAGER_DIR)
 !IFNDEF NO_BUILD
-!IF $(MSVC_VER) >= 1900
+!IF $(MSVC_VER) >= 1940
+!IFDEF WIN64
+    MSBuild MapManager2015.sln /t:Rebuild /p:Configuration=Release /p:Platform=x64
+    MSBuild Installer\Installer.wixproj /p:SolutionDir=$(BASE_DIR)\$(MAPMANAGER_DIR)\ /p:Configuration=Release /p:Platform=x64
+!ELSE
+    MSBuild MapManager2015.sln /t:Rebuild /p:Configuration=Release /p:Platform=x86
+    MSBuild Installer\Installer.wixproj /p:SolutionDir=$(BASE_DIR)\$(MAPMANAGER_DIR)\ /p:Configuration=Release /p:Platform=x86
+!ENDIF
+!ELSEIF $(MSVC_VER) >= 1900
 !IFDEF WIN64
     devenv /rebuild "Release|x64" MapManager2015.sln /Project Installer
 !ELSE

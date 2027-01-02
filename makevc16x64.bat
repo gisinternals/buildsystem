@@ -14,7 +14,7 @@ call setversions.bat
 if "%1" == "stable" @goto stable
 if "%1" == "rel" @goto rel
 if "%1" == "osgeo4w" @goto osgeo4w
-if "%1" == "mapmanager" @goto mapmanager
+if /I "%~1"=="mapmanager" exit /b 0
 
 set logid=%compiler%-dev
 set gdal-dir=gdal
@@ -67,18 +67,6 @@ echo ^<span style="background-color:Lime;color:Black;font-weight:bold"^>finished
 
 echo ^<hr/^> >>C:\Inetpub\wwwroot\sdk\build-output\%logid%.html
 
-:mapmanager
-set gdal-dir=gdal-%gdal_version%
-set ms-dir=mapserver-%ms_version%
-set msautotest-dir=msautotest-%ms_version%
-set pkg-version=gdal-%gdal_major%-%gdal_minor%-%ms-dir%
-set gdal-tag=%gdal_stable_tag%
-set logid=%compiler%-mapmanager-stable-dev
-set MAPSERVER_BRANCH=branch-%ms_version%
-set GDAL_BRANCH=release/%gdal_major%.%gdal_minor%
-set MAPMANAGER_BRANCH=mapserver-%ms_version%
-cmd /C makemapmanager.bat
-
 @goto exit
 
 :rel
@@ -91,7 +79,6 @@ set pkg-version=gdal-%gdal_major%-%gdal_minor%-%gdal_rel%-mapserver-%ms_version%
 set MAPSERVER_BRANCH=rel-%ms_version%-%ms_rel%
 set MAPCACHE_BRANCH=rel-%mapcache_major%-%mapcache_minor%-%mapcache_rel%
 set GDAL_BRANCH=v%gdal_major%.%gdal_minor%.%gdal_rel%
-set MAPMANAGER_BRANCH=mapserver-%ms_version%-%ms_rel%
 set gdal-tag=%gdal_stable_tag%
 set gdal-release-ver=%gdal_major%.%gdal_minor%.%gdal_rel%
 
@@ -99,9 +86,4 @@ echo %pkg-version%
 
 cmd /C makepackage-cmake.bat
 
-set logid=%compiler%-mapmanager-ms-%ms_version%
-cmd /C makemapmanager.bat
-
-
 :exit
-
