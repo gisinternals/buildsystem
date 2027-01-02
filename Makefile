@@ -1538,11 +1538,11 @@ PYTHON_VERSION = 310
 !ENDIF
 
 !IFNDEF GDAL_PYTHON_DIRS_X64
-GDAL_PYTHON_DIRS_X64 = Python310
+GDAL_PYTHON_DIRS_X64 = Python37 Python38 Python39 Python310
 !ENDIF
 
 !IFNDEF GDAL_PYTHON_DIRS_X86
-GDAL_PYTHON_DIRS_X86 = Python310-32
+GDAL_PYTHON_DIRS_X86 = Python37-32 Python38-32 Python39-32 Python310-32
 !ENDIF
 
 !IF "$(PYTHON_DIR)" == "Python25"
@@ -5191,14 +5191,21 @@ gdal-python-all:
 !ENDIF
 !ENDIF
 
-gdal-python-cmake-all:
-!IFNDEF NO_BUILD
 !IFDEF WIN64
-    for %%P in ($(GDAL_PYTHON_DIRS_X64)) do @nmake gdal-python-cmake-bdist GDAL_DIR=$(GDAL_DIR) PYTHON_DIR=%%P SWIG_VER=$(SWIG_VER) PYTHON_BDIST_COMMAND=bdist_wheel PYTHON_BDIST_OPTS=
-    for %%P in ($(GDAL_PYTHON_DIRS_X64)) do @nmake gdal-python-cmake-bdist GDAL_DIR=$(GDAL_DIR) PYTHON_DIR=%%P SWIG_VER=$(SWIG_VER) PYTHON_BDIST_OPTS=--formats=zip
+GDAL_PYTHON_DIRS = $(GDAL_PYTHON_DIRS_X64)
 !ELSE
-    for %%P in ($(GDAL_PYTHON_DIRS_X86)) do @nmake gdal-python-cmake-bdist GDAL_DIR=$(GDAL_DIR) PYTHON_DIR=%%P SWIG_VER=$(SWIG_VER) PYTHON_BDIST_COMMAND=bdist_wheel PYTHON_BDIST_OPTS=
-    for %%P in ($(GDAL_PYTHON_DIRS_X86)) do @nmake gdal-python-cmake-bdist GDAL_DIR=$(GDAL_DIR) PYTHON_DIR=%%P SWIG_VER=$(SWIG_VER) PYTHON_BDIST_OPTS=--formats=zip
+GDAL_PYTHON_DIRS = $(GDAL_PYTHON_DIRS_X86)
+!ENDIF
+
+GDAL_PYTHON_PACKAGE = "$(BASE_DIR)\support\package-gdal-python.py" "$(BASE_DIR)\$(GDAL_DIR)\$(CMAKE_BUILDDIR)"
+!IFNDEF NO_COPY
+GDAL_PYTHON_DEST = "$(OUTPUT_DIR)\install"
+!ENDIF
+
+gdal-python-cmake-all:
+!IFDEF GDAL_PYTHON
+!IFNDEF NO_BUILD
+    for %%P in ($(GDAL_PYTHON_DIRS)) do @("$(PYTHON_BASE)\%%P\python.exe" $(GDAL_PYTHON_PACKAGE) $(GDAL_PYTHON_DEST) || exit /b 1)
 !ENDIF
 !ENDIF
 

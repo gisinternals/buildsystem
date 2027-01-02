@@ -305,12 +305,16 @@ avoid concurrent .NET restore/build failures. PostgreSQL, SQLite/SpatiaLite,
 FastCGI, and their include/library locations are also passed explicitly to
 current GDAL, MapServer, and MapCache CMake discovery.
 
-Python 3.10 is the default. `PYTHON_VERSION` supplies the import-library suffix
-used by MapServer, and `GDAL_PYTHON_DIRS_X64` / `GDAL_PYTHON_DIRS_X86` list the
-installed interpreter directories for `gdal-python-cmake-all`. Space-separate
-additional directories when more Python versions are installed. That target
-creates both the normal binary distribution and ZIP form for every listed
-interpreter.
+Python 3.10 is the default for GDAL and MapServer CMake discovery and tests.
+`PYTHON_VERSION` supplies the MapServer import-library suffix. The daily
+`gdal-python-cmake-all` target packages the existing SWIG bindings with each
+interpreter listed in `GDAL_PYTHON_DIRS_X64` or `GDAL_PYTHON_DIRS_X86` in
+`config.opt`. Install the matching Python and NumPy for each architecture.
+The daily configuration builds MSI and ZIP for Python 3.7, 3.8 and 3.9, and
+wheel and ZIP for Python 3.10. The legacy MSI interpreters need setuptools
+with `bdist_msi` support. These are local compatibility builds of the generated
+bindings. GDAL 3.13 and 3.14 declare Python 3.9 or later in `pyproject.toml`.
+Limit the space-separated lists to the interpreters installed on the build host.
 
 Place the NuGet CLI in `nuget\nuget.exe` or on PATH.
 NuGet manifests use output-directory properties instead of fixed paths.
